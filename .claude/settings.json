@@ -61,7 +61,8 @@
       "Bash(curl -sf http://localhost:3001/)",
       "Bash(node shot_y.mjs http://localhost:3001/ __TRACKED_VAR__/nav_clean.png 1000 150 0.0)",
       "Bash(curl -sf http://localhost:3001/projects/zenfia-store)",
-      "Bash(node shot.mjs http://localhost:3001/projects/zenfia-store __TRACKED_VAR__/zenfia.png 1440 1000 h1)"
+      "Bash(node shot.mjs http://localhost:3001/projects/zenfia-store __TRACKED_VAR__/zenfia.png 1440 1000 h1)",
+      "WebFetch(domain:wind-deflectors.com)"
     ]
   }
 }

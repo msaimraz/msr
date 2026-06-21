@@ -48,6 +48,34 @@ export const projects: Project[] = [
         ],
     },
     {
+        id: "wind-deflectors",
+        title: "Wind-Deflectors",
+        category: "E-commerce",
+        url: "https://wind-deflectors.com",
+        repo: "https://github.com/msaimraz",
+        coverImage: "/assets/projects/deflectors.png",
+        description: "Tailor-made wind deflectors store for convertibles — 28 brands and 100+ models across the US & Canada.",
+        fullDescription: "An e-commerce storefront for Wind-Deflectors, a specialist retailer of custom-made wind deflectors for convertible cars. Shoppers find the exact fit for their vehicle across 28 brands and 100+ models, with installation guides and global support.",
+        tags: ["PrestaShop", "PHP", "JavaScript", "SEO"],
+        color: "from-sky-500 to-indigo-500",
+        year: "2024",
+        client: "Wind-Deflectors",
+        role: "E-commerce Developer",
+        problem: "Customers needed to quickly find the one deflector that fits their exact convertible model out of a huge, branched catalog — without friction or guesswork.",
+        solution: "Built a clear brand → model navigation over a PrestaShop catalog, with installation videos, transparent pricing, and conversion-focused product pages for the US & Canadian markets.",
+        responsibilities: [
+            "Storefront theming & customization",
+            "Brand / model catalog navigation",
+            "Conversion-focused product pages",
+            "On-page SEO & performance",
+        ],
+        keyImplementation: [
+            "Scalable catalog across 28 brands & 100+ models",
+            "Installation video integration per model",
+            "Optimized product templates for conversions",
+        ],
+    },
+    {
         id: "sap-stock-platform",
         title: "SAP Stock Agent Platform",
         category: "Enterprise",
@@ -166,15 +194,15 @@ export const projects: Project[] = [
         coverImage: "/assets/projects/ethletia.png",
         description: "Mobile-first e-commerce storefront for a premium fitness brand.",
         fullDescription: "A direct-to-consumer e-commerce storefront for Ethletia. Focused on high conversion and seamless mobile experience.",
-        tags: ["Shopify", "Liquid", "JavaScript", "SEO"],
+        tags: ["HTML", "CSS", "JavaScript", "PHP"],
         color: "from-orange-500 to-red-500",
         year: "2025",
         client: "Ethletia",
         role: "Frontend Developer",
         problem: "The client required a high-converting storefront with a premium feel that stood out in the fitness market.",
-        solution: "Implemented a custom mobile-first storefront with optimized product pages and streamlined checkout flows.",
+        solution: "Hand-built a custom, mobile-first storefront in HTML, CSS, JavaScript, and PHP — no page-builder — with optimized product pages and a streamlined checkout flow.",
         responsibilities: [
-            "Custom Shopify theme development",
+            "Custom storefront development (HTML/CSS/JS/PHP)",
             "Mobile-first UI implementation",
             "Conversion rate optimization (CRO)",
             "Speed & Core Web Vitals audit"
@@ -182,7 +210,7 @@ export const projects: Project[] = [
         keyImplementation: [
             "Custom product filtering system",
             "Advanced cart drawer interaction",
-            "Dynamic section architecture"
+            "Hand-coded, reusable section architecture"
         ]
     },
     // {
