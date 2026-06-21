@@ -2,71 +2,83 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Minus } from "lucide-react";
+import { Plus } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const faqs = [
     {
         question: "What services do you offer?",
-        answer: "I specialize in Full Stack Development using Next.js, React, and Node.js. My services include custom web application development, e-commerce solutions, corporate websites, and performance optimization."
+        answer: "Full-stack development with Next.js, React, and Node.js — custom web applications, e-commerce, SaaS dashboards, corporate sites, and performance optimization, owned end to end.",
     },
     {
         question: "What is your typical project timeline?",
-        answer: "Timelines vary depending on complexity. A standard corporate website typically takes 2-4 weeks, while a complex web application can take 4-8 weeks or more. I provide a detailed schedule during the proposal phase."
+        answer: "It depends on scope. A corporate site is usually 2–4 weeks; a complex web app runs 4–8 weeks or more. You'll get a detailed schedule during the proposal phase.",
     },
     {
         question: "Do you offer post-launch support?",
-        answer: "Yes, I offer various support packages to ensure your website remains secure, up-to-date, and performs optimally. We can discuss a plan that fits your needs."
+        answer: "Yes — flexible support packages to keep your product secure, current, and performant after launch. We'll shape a plan that fits your needs.",
     },
     {
         question: "How do we handle payments?",
-        answer: "Projects are typically split into milestones: a 40% deposit to start, 30% upon design approval, and the final 30% before launch. I'm open to discussing structures that work best for you."
-    }
+        answer: "Projects are split into milestones: a 40% deposit to start, 30% on design approval, and 30% before launch. I'm happy to discuss a structure that works for you.",
+    },
 ];
 
 export default function FAQ() {
-    const [activeIndex, setActiveIndex] = useState<number | null>(null);
+    const [open, setOpen] = useState<number | null>(0);
 
     return (
-        <section className="py-32 bg-neutral-900/50 relative z-10">
-            <div className="container mx-auto px-6 max-w-4xl">
-                <div className="text-center mb-20">
-                    <h2 className="text-4xl md:text-5xl font-bold font-display text-white mb-6">Frequently Asked Questions</h2>
-                    <p className="text-xl text-neutral-400 max-w-2xl mx-auto">
-                        Answers to common questions about my workflow and services.
-                    </p>
+        <section className="relative z-10 border-t border-white/5 py-32">
+            <div className="container mx-auto max-w-4xl px-6">
+                <div className="mb-14">
+                    <span className="text-sm font-semibold uppercase tracking-[0.2em] text-aurora">FAQ</span>
+                    <h2 className="mt-4 font-display text-4xl font-bold tracking-tight text-white md:text-5xl">
+                        Good questions, answered
+                    </h2>
                 </div>
 
-                <div className="space-y-4">
-                    {faqs.map((faq, index) => (
-                        <div key={index} className="border border-white/10 rounded-2xl bg-white/5 overflow-hidden">
-                            <button
-                                onClick={() => setActiveIndex(activeIndex === index ? null : index)}
-                                className="flex items-center justify-between w-full p-6 text-left"
-                            >
-                                <span className="text-lg font-medium text-white">{faq.question}</span>
-                                {activeIndex === index ? (
-                                    <Minus className="text-purple-400" />
-                                ) : (
-                                    <Plus className="text-neutral-400" />
-                                )}
-                            </button>
-                            <AnimatePresence>
-                                {activeIndex === index && (
-                                    <motion.div
-                                        initial={{ height: 0, opacity: 0 }}
-                                        animate={{ height: "auto", opacity: 1 }}
-                                        exit={{ height: 0, opacity: 0 }}
-                                        transition={{ duration: 0.3 }}
-                                    >
-                                        <div className="px-6 pb-6 pt-0 text-neutral-400 leading-relaxed">
-                                            {faq.answer}
-                                        </div>
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
-                        </div>
-                    ))}
+                <div>
+                    {faqs.map((faq, index) => {
+                        const isOpen = open === index;
+                        return (
+                            <div key={index} className="border-t border-white/10 last:border-b">
+                                <button
+                                    onClick={() => setOpen(isOpen ? null : index)}
+                                    aria-expanded={isOpen}
+                                    className="group flex w-full items-center justify-between gap-6 py-6 text-left"
+                                >
+                                    <span className={cn("text-lg font-medium transition-colors md:text-xl", isOpen ? "text-white" : "text-white/70 group-hover:text-white")}>
+                                        {faq.question}
+                                    </span>
+                                    <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300", isOpen ? "rotate-45 border-transparent bg-white text-black" : "border-white/15 text-white/60 group-hover:border-white/40 group-hover:text-white")}>
+                                        <Plus size={16} />
+                                    </span>
+                                </button>
+                                <AnimatePresence initial={false}>
+                                    {isOpen && (
+                                        <motion.div
+                                            initial={{ height: 0, opacity: 0 }}
+                                            animate={{ height: "auto", opacity: 1 }}
+                                            exit={{ height: 0, opacity: 0 }}
+                                            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                                            className="overflow-hidden"
+                                        >
+                                            <p className="max-w-2xl pb-6 leading-relaxed text-neutral-400">{faq.answer}</p>
+                                        </motion.div>
+                                    )}
+                                </AnimatePresence>
+                            </div>
+                        );
+                    })}
                 </div>
+
+                <p className="mt-10 text-neutral-500">
+                    Still have a question?{" "}
+                    <a href="mailto:msraza.02@gmail.com" className="text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white">
+                        Email me directly
+                    </a>
+                    .
+                </p>
             </div>
         </section>
     );

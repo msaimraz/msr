@@ -23,66 +23,18 @@
   --font-display: var(--font-outfit);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Brand palette — cohesive aurora trio */
   --color-brand-purple: #a855f7;
   --color-brand-blue: #3b82f6;
   --color-brand-pink: #ec4899;
-}
+  --color-brand-cyan: #22d3ee;
 
-/* Custom Animations */
-@keyframes marquee {
-  0% {
-    transform: translateX(0%);
-  }
-
-  100% {
-    transform: translateX(-100%);
-  }
-}
-
-@keyframes marquee2 {
-  0% {
-    transform: translateX(100%);
-  }
-
-  100% {
-    transform: translateX(0%);
-  }
-}
-
-@keyframes marquee-reverse {
-  0% {
-    transform: translateX(-100%);
-  }
-
-  100% {
-    transform: translateX(0%);
-  }
-}
-
-@keyframes marquee2-reverse {
-  0% {
-    transform: translateX(0%);
-  }
-
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-.animate-marquee {
-  animation: marquee 60s linear infinite;
-}
-
-.animate-marquee2 {
-  animation: marquee2 60s linear infinite;
-}
-
-.animate-marquee-reverse {
-  animation: marquee-reverse 60s linear infinite;
-}
-
-.animate-marquee2-reverse {
-  animation: marquee2-reverse 60s linear infinite;
+  /* Fluid display type scale (clamp: min, preferred-vw, max) */
+  --text-display: clamp(2.75rem, 1.5rem + 6vw, 5.5rem);
+  --text-headline: clamp(2rem, 1.2rem + 3.5vw, 3.75rem);
+  --tracking-display: -0.03em;
 }
 
 body {
@@ -117,4 +69,85 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* ============================================================
+   Premium background system (aurora mesh + grid + bloom)
+   GPU-friendly: only transform/opacity are animated.
+   ============================================================ */
+@keyframes aurora-drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  33%  { transform: translate3d(4%, -3%, 0) scale(1.08); }
+  66%  { transform: translate3d(-3%, 4%, 0) scale(0.96); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes grid-pan {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(40px); }
+}
+
+@keyframes shimmer {
+  0%   { transform: translateX(-150%); }
+  100% { transform: translateX(150%); }
+}
+
+.animate-shimmer {
+  animation: shimmer 4s ease-in-out infinite;
+}
+
+.aurora-blob {
+  will-change: transform;
+  animation: aurora-drift 18s ease-in-out infinite;
+}
+
+/* Soft moving grid — uses a masked, repeating linear-gradient */
+.grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+.grid-pattern--animated {
+  will-change: transform;
+  animation: grid-pan 8s linear infinite;
+}
+
+/* Text-gradient helper used by headlines */
+.text-aurora {
+  background-image: linear-gradient(
+    110deg,
+    var(--color-brand-purple),
+    var(--color-brand-blue) 45%,
+    var(--color-brand-cyan)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ============================================================
+   prefers-reduced-motion — global safety net.
+   Kills marquees, aurora, pulse, grid pan and tames all
+   transitions/animations for users who opt out.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .aurora-blob,
+  .grid-pattern--animated {
+    animation: none !important;
+    transform: none !important;
+  }
 }

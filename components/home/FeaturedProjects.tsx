@@ -1,146 +1,187 @@
 "use client";
 
-import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { projects, Project } from "@/lib/data";
+import { projects } from "@/lib/data";
 
-function Card({ project, index, range, targetScale, progress }: {
-    project: Project,
-    index: number,
-    range: [number, number],
-    targetScale: number,
-    progress: MotionValue<number>
-}) {
-    const containerRef = useRef(null);
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ["start end", "start start"]
-    });
-
-    const imageScale = useTransform(scrollYProgress, [0, 1], [1.5, 1]);
-    const scale = useTransform(progress, range, [1, targetScale]);
-
-    // Automated screenshot URL using WordPress.com mshots
-    const screenshotUrl = `https://s0.wp.com/mshots/v1/${encodeURIComponent(project.url)}?w=1200`;
-
-    return (
-        <div ref={containerRef} className="h-screen flex items-center justify-center sticky top-0">
-            <motion.div
-                style={{ scale, top: `calc(-5vh + ${index * 25}px)` }}
-                className="relative flex flex-col w-[1200px] h-[650px] bg-[#0a0a0a] rounded-[32px] border border-white/10 p-14 origin-top transform-gpu shadow-2xl overflow-hidden"
-            >
-                <div className="flex gap-16 h-full z-10 relative">
-                    {/* Text Content */}
-                    <div className="w-[40%] flex flex-col justify-between py-4">
-                        <div className="overflow-y-auto pr-4 scrollbar-hide">
-                            <div className="flex items-center gap-4 mb-6">
-                                <span className="flex items-center justify-center w-10 h-10 rounded-full bg-white/5 border border-white/10 text-sm font-mono text-white">
-                                    0{index + 1}
-                                </span>
-                                <span className={`text-sm font-bold tracking-widest uppercase bg-clip-text text-transparent bg-gradient-to-r ${project.color}`}>
-                                    {project.category}
-                                </span>
-                            </div>
-
-                            <h3 className="text-4xl font-bold font-display text-white mb-4 leading-tight">
-                                {project.title}
-                            </h3>
-                            
-                            <p className="text-base text-neutral-400 leading-relaxed mb-6">
-                                {project.description}
-                            </p>
-
-                            {project.responsibilities && (
-                                <div className="mb-6">
-                                    <h4 className="text-xs font-bold uppercase tracking-widest text-white/50 mb-3">Key Responsibilities</h4>
-                                    <ul className="grid grid-cols-1 gap-2">
-                                        {project.responsibilities.map((resp, i) => (
-                                            <li key={i} className="text-sm text-neutral-300 flex items-center gap-2">
-                                                <span className="w-1.5 h-1.5 rounded-full bg-purple-500" />
-                                                {resp}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            )}
-
-                            <div className="flex flex-wrap gap-2 mb-6">
-                                {project.tags.map(tag => (
-                                    <span key={tag} className="text-[10px] font-bold uppercase tracking-wider text-white bg-white/5 px-3 py-1 rounded-full border border-white/10">
-                                        {tag}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-
-                        <Link href={project.url} target="_blank" rel="noopener noreferrer" className="inline-block mt-4">
-                            <span className="group inline-flex items-center text-lg font-medium text-white border-b border-white/20 pb-1 hover:border-white transition-colors">
-                                View Case Study <ArrowUpRight className="ml-2 h-5 w-5 transform group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform" />
-                            </span>
-                        </Link>
-                    </div>
-
-                    {/* Image Container */}
-                    <div className="w-[60%] h-full rounded-2xl overflow-hidden relative bg-neutral-900 border border-white/5">
-                        <motion.div style={{ scale: imageScale }} className="w-full h-full relative">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                                src={screenshotUrl}
-                                alt={project.title}
-                                className="object-cover w-full h-full"
-                            />
-                            {/* Cinematic Gradient Overlay */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                        </motion.div>
-                    </div>
-                </div>
-            </motion.div>
-        </div>
-    )
-}
+const AUTOPLAY_MS = 5000;
+const shot = (url: string) => `https://s0.wp.com/mshots/v1/${encodeURIComponent(url)}?w=1200`;
 
 export default function FeaturedProjects() {
-    const containerRef = useRef(null);
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ["start start", "end end"]
-    });
+    const recent = projects.slice(0, 4);
+    const reduceMotion = useReducedMotion();
+    const [active, setActive] = useState(0);
+    const project = recent[active];
 
-    const recentProjects = projects.slice(0, 3);
+    // Auto-advance; resets whenever `active` changes (manual click or tick).
+    useEffect(() => {
+        if (reduceMotion) return;
+        const id = setTimeout(() => setActive((a) => (a + 1) % recent.length), AUTOPLAY_MS);
+        return () => clearTimeout(id);
+    }, [active, recent.length, reduceMotion]);
 
     return (
-        <div className="relative z-10 bg-black" ref={containerRef}>
-            <div className="container mx-auto px-6 pt-32 mb-10">
-                <h2 className="text-4xl md:text-7xl font-bold font-display text-white mb-6">Recent Work</h2>
-                <p className="text-xl text-neutral-400 max-w-xl">
-                    Deploying scalable solutions for enterprise and startups.
-                </p>
-            </div>
+        <section id="work" className="relative z-10 py-32">
+            <div className="container mx-auto px-6">
+                {/* Header */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-80px" }}
+                    transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                    className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end"
+                >
+                    <div className="max-w-2xl">
+                        <span className="text-sm font-semibold uppercase tracking-[0.2em] text-aurora">
+                            Selected Work
+                        </span>
+                        <h2 className="mt-4 font-display text-4xl font-bold tracking-tight text-white md:text-6xl">
+                            Recent Work
+                        </h2>
+                    </div>
+                    <p className="max-w-sm text-lg leading-relaxed text-neutral-400">
+                        Production builds for enterprises and startups — open any project
+                        for the full case study.
+                    </p>
+                </motion.div>
 
-            <div className="pb-32">
-                {recentProjects.map((project, index) => {
-                    const targetScale = 1 - ((recentProjects.length - index) * 0.05);
-                    return <Card
-                        key={index}
-                        project={project}
-                        index={index}
-                        range={[index * 0.25, 1]}
-                        targetScale={targetScale}
-                        progress={scrollYProgress}
-                    />
-                })}
-            </div>
+                {/* Spotlight */}
+                <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+                    {/* Details */}
+                    <div className="order-2 lg:order-1">
+                        <AnimatePresence mode="wait">
+                            <motion.div
+                                key={project.id}
+                                initial={{ opacity: 0, y: 16 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -16 }}
+                                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                            >
+                                <div className="mb-5 flex items-center gap-4">
+                                    <span className="font-mono text-sm text-white/40">
+                                        {String(active + 1).padStart(2, "0")}
+                                        <span className="text-white/20"> / {String(recent.length).padStart(2, "0")}</span>
+                                    </span>
+                                    <span className={`bg-gradient-to-r bg-clip-text text-xs font-bold uppercase tracking-[0.2em] text-transparent ${project.color}`}>
+                                        {project.category}
+                                    </span>
+                                </div>
 
-            <div className="container mx-auto px-6 pb-32 flex justify-center">
-                <Link href="/projects">
-                    <Button variant="ghost" size="lg" className="text-lg px-8 py-6 rounded-full border border-white/10 hover:bg-white/5 text-white">
-                        View All Projects <ArrowUpRight className="ml-2 h-5 w-5" />
-                    </Button>
-                </Link>
+                                <h3 className="mb-5 font-display text-3xl font-bold leading-tight tracking-tight text-white md:text-5xl">
+                                    {project.title}
+                                </h3>
+
+                                <p className="mb-6 max-w-md text-base leading-relaxed text-neutral-400">
+                                    {project.description}
+                                </p>
+
+                                <div className="mb-7 flex flex-wrap gap-x-6 gap-y-2 text-xs text-neutral-500">
+                                    {project.year && <span><span className="text-white/40">Year</span> · {project.year}</span>}
+                                    {project.client && <span><span className="text-white/40">Client</span> · {project.client}</span>}
+                                    {project.role && <span><span className="text-white/40">Role</span> · {project.role}</span>}
+                                </div>
+
+                                <div className="mb-8 flex flex-wrap gap-2">
+                                    {project.tags.map((tag) => (
+                                        <span key={tag} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-medium text-neutral-300">
+                                            {tag}
+                                        </span>
+                                    ))}
+                                </div>
+
+                                <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                                    <Link href={`/projects/${project.id}`} className="group inline-flex items-center gap-2 text-sm font-medium text-white">
+                                        <span className="border-b border-white/25 pb-0.5 transition-colors group-hover:border-white">Case study</span>
+                                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                                    </Link>
+                                    <a href={project.url} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 text-sm font-medium text-neutral-400 transition-colors hover:text-white">
+                                        Live site
+                                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                                    </a>
+                                </div>
+                            </motion.div>
+                        </AnimatePresence>
+                    </div>
+
+                    {/* Hero image (crossfade) */}
+                    <div className="relative order-1 aspect-[16/10] overflow-hidden rounded-3xl border border-white/10 bg-neutral-900 shadow-2xl shadow-black/40 lg:order-2">
+                        {recent.map((p, i) => (
+                            <motion.img
+                                key={p.id}
+                                src={p.coverImage || shot(p.url)}
+                                alt={p.title}
+                                loading="lazy"
+                                aria-hidden={active !== i}
+                                initial={false}
+                                animate={{ opacity: active === i ? 1 : 0, scale: active === i ? 1 : 1.04 }}
+                                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                                className="absolute inset-0 h-full w-full object-cover object-top"
+                            />
+                        ))}
+                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                    </div>
+                </div>
+
+                {/* Thumbnail switcher */}
+                <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                    {recent.map((p, i) => {
+                        const isActive = active === i;
+                        return (
+                            <button
+                                key={p.id}
+                                onClick={() => setActive(i)}
+                                aria-label={`Show ${p.title}`}
+                                aria-pressed={isActive}
+                                className="group text-left"
+                            >
+                                <div className={`relative aspect-video overflow-hidden rounded-xl border transition-colors duration-300 ${isActive ? "border-white/40" : "border-white/10 hover:border-white/25"}`}>
+                                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                                    <img
+                                        src={p.coverImage || shot(p.url)}
+                                        alt=""
+                                        loading="lazy"
+                                        className="h-full w-full object-cover object-top"
+                                    />
+                                    <div className={`absolute inset-0 bg-black/50 transition-opacity duration-300 ${isActive ? "opacity-0" : "opacity-60 group-hover:opacity-30"}`} />
+                                </div>
+
+                                {/* progress / indicator */}
+                                <div className="mt-3 h-0.5 w-full overflow-hidden rounded-full bg-white/10">
+                                    {isActive && (
+                                        reduceMotion ? (
+                                            <div className="h-full w-full bg-white" />
+                                        ) : (
+                                            <motion.div
+                                                key={active}
+                                                initial={{ width: "0%" }}
+                                                animate={{ width: "100%" }}
+                                                transition={{ duration: AUTOPLAY_MS / 1000, ease: "linear" }}
+                                                className="h-full bg-gradient-to-r from-brand-purple to-brand-cyan"
+                                            />
+                                        )
+                                    )}
+                                </div>
+
+                                <p className={`mt-2.5 truncate text-sm font-medium transition-colors duration-300 ${isActive ? "text-white" : "text-neutral-500 group-hover:text-neutral-300"}`}>
+                                    {p.title}
+                                </p>
+                            </button>
+                        );
+                    })}
+                </div>
+
+                {/* View all */}
+                <div className="mt-16 flex justify-center">
+                    <Link href="/projects">
+                        <Button variant="ghost" size="lg" className="rounded-full border border-white/10 px-8 py-6 text-lg text-white hover:bg-white/5">
+                            View All Projects <ArrowUpRight className="ml-2 h-5 w-5" />
+                        </Button>
+                    </Link>
+                </div>
             </div>
-        </div>
+        </section>
     );
 }

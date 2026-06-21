@@ -1,176 +1,400 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
-import { Download, ArrowUpRight, Code, Layout, Smartphone, Database, Zap, Search } from "lucide-react";
+import { motion, type Variants } from "framer-motion";
+import {
+    ArrowRight, ArrowUpRight, MapPin, Github, Linkedin,
+    Sparkles, Zap, Users, Briefcase, GraduationCap, Compass, Cpu, Eye,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AuroraBackground } from "@/components/ui/aurora-background";
+import Magnetic from "@/components/ui/magnetic";
+import { Clock } from "@/components/layout/Footer";
+import CTA from "@/components/home/CTA";
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
-import Timeline from "@/components/about/Timeline";
-import Stats from "@/components/about/Stats";
+
+const cardVariants: Variants = {
+    hidden: { opacity: 0, y: 24 },
+    visible: (i: number) => ({
+        opacity: 1,
+        y: 0,
+        transition: { duration: 0.5, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] },
+    }),
+};
+
+const stack = ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "Tailwind"];
+
+const values = [
+    { icon: Zap, title: "Fast is a feature", desc: "Performance and accessibility aren't polish — they're part of the architecture from day one." },
+    { icon: Sparkles, title: "Details are the design", desc: "Every margin, color, and motion curve is deliberate. The small things are the work." },
+    { icon: Users, title: "Own it end to end", desc: "From data model to deploy, I take features all the way — no throwing work over the wall." },
+];
+
+const experience = [
+    { period: "Nov 2022 — Present", role: "Frontend Developer", org: "Interactive Media", desc: "Shipped 10+ projects for international brands like Colgate, Smart Dental, and SharkSpeed." },
+    { period: "2023 — Present", role: "Freelance Developer", org: "Upwork", desc: "Turning complex ideas into polished, interactive web solutions for global clients." },
+];
+
+const education = [
+    { period: "2022 — Present", role: "BS Software Engineering", org: "Virtual University of Pakistan", desc: "Algorithms, software architecture, and human–computer interaction." },
+    { period: "2022", role: "Web & App Development — MERN", org: "Saylani Mass IT Training", desc: "Intensive training across MongoDB, Express, React, and Node.js." },
+    { period: "2021", role: "Frontend Web Development", org: "ConsulNet Corporation", desc: "Foundations in HTML5, CSS3, JavaScript, and responsive design." },
+];
+
+const interests = [
+    { icon: Sparkles, title: "Motion & detail", desc: "I geek out over animation timing, easing curves, and micro-interactions." },
+    { icon: Compass, title: "The web platform", desc: "Tracking where React, Next.js, and the browser are heading — and adopting it early." },
+    { icon: Cpu, title: "AI-assisted dev", desc: "Shipping faster by weaving modern AI tooling into my everyday workflow." },
+    { icon: Eye, title: "Design taste", desc: "Studying great products to keep sharpening my eye for what feels right." },
+];
+
+interface Accent {
+    text: string;
+    iconBox: string;
+    border: string;
+    glow: string;
+    bar: string;
+}
+
+// purple → blue → cyan → pink, reused across the page for color + rhythm.
+const accents: Accent[] = [
+    { text: "text-purple-300", iconBox: "border-purple-500/25 bg-purple-500/10", border: "hover:border-purple-500/40", glow: "group-hover:shadow-[0_0_45px_-14px_var(--color-brand-purple)]", bar: "bg-purple-500" },
+    { text: "text-blue-300", iconBox: "border-blue-500/25 bg-blue-500/10", border: "hover:border-blue-500/40", glow: "group-hover:shadow-[0_0_45px_-14px_var(--color-brand-blue)]", bar: "bg-blue-500" },
+    { text: "text-cyan-300", iconBox: "border-cyan-400/25 bg-cyan-500/10", border: "hover:border-cyan-400/40", glow: "group-hover:shadow-[0_0_45px_-14px_var(--color-brand-cyan)]", bar: "bg-cyan-400" },
+    { text: "text-pink-300", iconBox: "border-pink-500/25 bg-pink-500/10", border: "hover:border-pink-500/40", glow: "group-hover:shadow-[0_0_45px_-14px_var(--color-brand-pink)]", bar: "bg-pink-500" },
+];
+
+interface Entry { period: string; role: string; org: string; desc: string; }
+
+function EntryCard({ entry, index, accent }: { entry: Entry; index: number; accent: Accent }) {
+    return (
+        <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.45, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-5 pl-6 transition-all duration-300 ${accent.border} ${accent.glow}`}
+        >
+            <span className={`absolute inset-y-0 left-0 w-1 ${accent.bar}`} />
+            <span className={`font-mono text-xs tracking-wide ${accent.text}`}>{entry.period}</span>
+            <h4 className="mt-2 text-lg font-bold text-white">{entry.role}</h4>
+            <p className="text-sm text-neutral-500">{entry.org}</p>
+            <p className="mt-2 text-sm leading-relaxed text-neutral-400">{entry.desc}</p>
+        </motion.div>
+    );
+}
+
+function Card({ className = "", index = 0, children }: { className?: string; index?: number; children: React.ReactNode }) {
+    return (
+        <motion.div
+            custom={index}
+            variants={cardVariants}
+            className={`group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-6 transition-colors duration-300 hover:border-white/20 ${className}`}
+        >
+            {children}
+        </motion.div>
+    );
+}
+
+// Syntax token colors (VS Code-ish palette).
+const k = "text-[#c586c0]";   // keyword
+const v = "text-[#4fc1ff]";   // variable
+const t = "text-[#4ec9b0]";   // type
+const p = "text-[#9cdcfe]";   // property
+const s = "text-[#ce9178]";   // string
+const c = "text-[#6a9955]";   // comment
+const d = "text-neutral-600"; // punctuation
+
+function CodeLine({ n, children }: { n: number; children: React.ReactNode }) {
+    return (
+        <div className="flex gap-4">
+            <span className="w-4 select-none text-right text-neutral-700">{n}</span>
+            <span className="flex-1">{children}</span>
+        </div>
+    );
+}
+
+/** Syntax-highlighted identity card — the engineer signature. */
+function CodeCard() {
+    return (
+        <div className="relative">
+            <div className="pointer-events-none absolute -inset-4 -z-10 rounded-[32px] bg-gradient-to-br from-brand-purple/20 via-brand-blue/10 to-brand-cyan/15 blur-2xl" />
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0f] shadow-2xl">
+                <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
+                    <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
+                    <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
+                    <span className="h-3 w-3 rounded-full bg-[#28c840]" />
+                    <span className="ml-3 font-mono text-xs text-neutral-500">saim.ts</span>
+                </div>
+                <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed md:text-sm">
+                    <code className="text-neutral-300">
+                        <CodeLine n={1}><span className={c}>{"// full-stack, end to end"}</span></CodeLine>
+                        <CodeLine n={2}><span className={k}>const</span> <span className={v}>saim</span><span className={d}>:</span> <span className={t}>Engineer</span> <span className={d}>=</span> <span className={d}>{"{"}</span></CodeLine>
+                        <CodeLine n={3}>{"  "}<span className={p}>role</span><span className={d}>:</span> <span className={s}>&quot;Full-stack Engineer&quot;</span><span className={d}>,</span></CodeLine>
+                        <CodeLine n={4}>{"  "}<span className={p}>experience</span><span className={d}>:</span> <span className={s}>&quot;3+ years&quot;</span><span className={d}>,</span></CodeLine>
+                        <CodeLine n={5}>{"  "}<span className={p}>stack</span><span className={d}>:</span> <span className={d}>[</span><span className={s}>&quot;React&quot;</span><span className={d}>,</span> <span className={s}>&quot;Next.js&quot;</span><span className={d}>,</span> <span className={s}>&quot;TS&quot;</span><span className={d}>,</span> <span className={s}>&quot;Node&quot;</span><span className={d}>]</span><span className={d}>,</span></CodeLine>
+                        <CodeLine n={6}>{"  "}<span className={p}>shipsFor</span><span className={d}>:</span> <span className={s}>&quot;startups & global clients&quot;</span><span className={d}>,</span></CodeLine>
+                        <CodeLine n={7}>{"  "}<span className={p}>status</span><span className={d}>:</span> <span className={s}>&quot;available&quot;</span><span className={d}>,</span></CodeLine>
+                        <CodeLine n={8}><span className={d}>{"}"}</span><span className={d}>;</span></CodeLine>
+                    </code>
+                </pre>
+            </div>
+        </div>
+    );
+}
 
 export default function AboutPage() {
-    const containerRef = useRef(null);
-    const { scrollYProgress } = useScroll({ target: containerRef });
-    const y = useTransform(scrollYProgress, [0, 1], [0, -50]);
-
     return (
-        <div className="min-h-screen bg-black overflow-hidden" ref={containerRef}>
-            {/* Header Marquee */}
-            <div className="pt-40 pb-20 relative border-b border-white/10">
-                <div className="absolute top-0 left-0 w-full h-full overflow-hidden opacity-10 pointer-events-none">
-                    <motion.div
-                        animate={{ x: [-1000, 0] }}
-                        transition={{ repeat: Infinity, duration: 30, ease: "linear" }}
-                        className="flex gap-4 text-[12rem] font-bold font-display uppercase leading-none text-white whitespace-nowrap"
-                    >
-                        <span>Developer</span>
-                        <span>—</span>
-                        <span>Designer</span>
-                        <span>—</span>
-                        <span>Creator</span>
-                        <span>—</span>
-                    </motion.div>
-                </div>
-
-                <div className="container mx-auto px-6 relative z-10">
-                    <motion.h1
-                        initial={{ opacity: 0, y: 50 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="text-6xl md:text-8xl font-bold font-display text-white mb-8"
-                    >
-                        More Than <br /> Just Code.
-                    </motion.h1>
-                </div>
+        <div className="relative overflow-hidden bg-black">
+            {/* Page-wide aurora depth (keeps it from feeling flat/dark) */}
+            <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+                <div className="absolute left-[-12rem] top-[26%] h-[40rem] w-[40rem] rounded-full bg-brand-purple/10 blur-[150px]" />
+                <div className="absolute right-[-12rem] top-[50%] h-[40rem] w-[40rem] rounded-full bg-brand-blue/10 blur-[150px]" />
+                <div className="absolute left-1/3 top-[76%] h-[34rem] w-[34rem] rounded-full bg-brand-cyan/[0.08] blur-[150px]" />
             </div>
 
-            <div className="container mx-auto px-6 py-32">
-                <div className="grid md:grid-cols-2 gap-20">
-                    {/* Bio */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="space-y-8 text-xl text-neutral-400 leading-relaxed"
-                    >
-                        <p>
-                            I&apos;m <span className="text-white font-bold">Muhammad Saim Raza</span>, a Frontend Engineer with over 3 years of experience building scalable, production-ready web applications using <span className="text-white">React, Next.js, and TypeScript</span>. My focus is on translating complex designs into performant, responsive interfaces that drive business value.
-                        </p>
-                        <p>
-                            Throughout my career, I&apos;ve delivered high-impact systems for international clients, including <span className="text-purple-400">Colgate Palmolive</span>, <span className="text-blue-400">Smart Dental Compliance (UK)</span>, and <span className="text-orange-400">SharkSpeed (SE)</span>. I specialize in developing robust frontend architectures that are both maintainable and highly optimized.
-                        </p>
-                        <p>
-                            I help startups and agencies bridge the gap between design and production code, ensuring that every pixel serves a purpose and every interaction feels seamless. By leveraging modern tools and engineering best practices, I deliver solutions that are fast, accessible, and ready for scale.
-                        </p>
-
-                        <div className="pt-8">
-                            <a href="/Muhammad_Saim_Raza_Frontend_Developer.pdf" target="_blank" rel="noopener noreferrer">
-                                <Button size="lg" className="rounded-full px-8">
-                                    <Download className="mr-2 h-4 w-4" /> Download Resume
-                                </Button>
-                            </a>
-                        </div>
-                    </motion.div>
-
-                    {/* Image / Visual */}
-                    <div className="relative">
-                        <motion.div
-                            style={{ y }}
-                            className="aspect-[4/5] rounded-3xl overflow-hidden bg-neutral-900 border border-white/10 relative group shadow-2xl"
+            {/* Hero: statement + code identity */}
+            <section className="relative overflow-hidden pb-24 pt-40">
+                <AuroraBackground interactive={false} />
+                <div className="container relative z-10 mx-auto grid items-center gap-14 px-6 lg:grid-cols-2">
+                    <div>
+                        <motion.span
+                            initial={{ opacity: 0, y: 16 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.5 }}
+                            className="text-sm font-semibold uppercase tracking-[0.2em] text-aurora"
                         >
-                            <Image
-                                src="/assets/suit.png"
-                                alt="Muhammad Saim Raza"
-                                fill
-                                className="object-cover object-top"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-tr from-purple-500/20 to-blue-500/20 group-hover:opacity-100 transition-opacity duration-500" />
+                            About Me
+                        </motion.span>
+                        <motion.h1
+                            initial={{ opacity: 0, y: 24 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+                            className="mt-4 font-display text-4xl font-bold leading-[1.06] tracking-tight text-white md:text-6xl"
+                        >
+                            I build software that <span className="text-aurora">ships and scales</span>.
+                        </motion.h1>
+                        <motion.p
+                            initial={{ opacity: 0, y: 24 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                            className="mt-6 max-w-xl text-lg leading-relaxed text-neutral-400"
+                        >
+                            I&apos;m Saim — a full-stack engineer with 3+ years building production
+                            systems for startups and global clients like{" "}
+                            <span className="text-white">Colgate Palmolive</span>,{" "}
+                            <span className="text-white">Smart Dental (UK)</span>, and{" "}
+                            <span className="text-white">SharkSpeed (SE)</span>. I own features end to
+                            end — data model, API, and interface — and ship fast, then sharpen.
+                        </motion.p>
+                        <motion.div
+                            initial={{ opacity: 0, y: 24 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                            className="mt-8 flex flex-wrap gap-4"
+                        >
+                            <Magnetic>
+                                <Link href="/contact">
+                                    <Button as="div" size="lg" className="group cursor-pointer rounded-full px-8">
+                                        Get in touch
+                                        <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                                    </Button>
+                                </Link>
+                            </Magnetic>
+                            <Magnetic>
+                                <a href="/Muhammad_Saim_Raza_Frontend_Developer.pdf" target="_blank" rel="noopener noreferrer">
+                                    <Button as="div" variant="secondary" size="lg" className="cursor-pointer rounded-full border-white/10 bg-white/5 px-8 backdrop-blur-xl hover:bg-white/10">
+                                        Résumé <ArrowUpRight className="ml-2 h-4 w-4" />
+                                    </Button>
+                                </a>
+                            </Magnetic>
                         </motion.div>
-                        {/* Decorative Elements */}
-                        <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-purple-500/30 rounded-full blur-3xl" />
-                        <div className="absolute -top-10 -left-10 w-40 h-40 bg-blue-500/30 rounded-full blur-3xl" />
                     </div>
+
+                    <motion.div
+                        initial={{ opacity: 0, y: 30, rotate: 1 }}
+                        animate={{ opacity: 1, y: 0, rotate: 0 }}
+                        transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                        <CodeCard />
+                    </motion.div>
                 </div>
+            </section>
 
-                <Stats />
+            {/* Bento snapshot */}
+            <section className="container mx-auto px-6 pb-28">
+                <motion.div
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, margin: "-60px" }}
+                    className="grid grid-cols-2 gap-4 lg:auto-rows-[13.5rem] lg:grid-cols-4"
+                >
+                    {/* Portrait */}
+                    <Card index={0} className="col-span-2 min-h-[20rem] p-0 lg:col-span-1 lg:row-span-2 lg:min-h-0">
+                        <Image src="/assets/suit.png" alt="Muhammad Saim Raza" fill className="object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+                        <div className="absolute bottom-0 left-0 p-6">
+                            <p className="font-display text-xl font-bold text-white">Muhammad Saim Raza</p>
+                            <p className="text-sm text-neutral-400">Full-stack Engineer</p>
+                        </div>
+                    </Card>
 
-                {/* Timeline & Philosophy Grid */}
-                <div className="grid lg:grid-cols-2 gap-20">
+                    {/* Currently */}
+                    <Card index={1} className="col-span-2 flex flex-col justify-between border-purple-500/20 bg-gradient-to-br from-purple-500/15 to-transparent">
+                        <span className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-neutral-400">
+                            <span className="relative flex h-2 w-2">
+                                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
+                                <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
+                            </span>
+                            Currently
+                        </span>
+                        <p className="text-xl font-medium leading-snug text-white">
+                            Freelancing &amp; architecting SaaS dashboards for international teams.
+                        </p>
+                    </Card>
+
+                    {/* Stats */}
+                    <Card index={2} className="flex flex-col justify-center gap-3">
+                        <div>
+                            <p className="font-display text-4xl font-bold text-white">10<span className="text-aurora">+</span></p>
+                            <p className="text-xs uppercase tracking-wider text-neutral-500">Projects shipped</p>
+                        </div>
+                        <div className="h-px w-full bg-white/10" />
+                        <div>
+                            <p className="font-display text-4xl font-bold text-white">15<span className="text-aurora">+</span></p>
+                            <p className="text-xs uppercase tracking-wider text-neutral-500">Clients worldwide</p>
+                        </div>
+                    </Card>
+
+                    {/* Location + time */}
+                    <Card index={3} className="flex flex-col justify-between">
+                        <MapPin className="h-5 w-5 text-cyan-300" />
+                        <div>
+                            <p className="font-medium text-white">Pakistan · Remote</p>
+                            <p className="text-sm text-neutral-500"><Clock /></p>
+                        </div>
+                    </Card>
+
+                    {/* Stack */}
+                    <Card index={4} className="col-span-2 flex flex-col justify-between">
+                        <p className="text-xs uppercase tracking-wider text-neutral-500">Core stack</p>
+                        <div className="flex flex-wrap gap-2">
+                            {stack.map((t) => (
+                                <span key={t} className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-neutral-300">
+                                    {t}
+                                </span>
+                            ))}
+                        </div>
+                    </Card>
+
+                    {/* Socials */}
+                    <Card index={5} className="flex flex-col justify-between">
+                        <p className="text-xs uppercase tracking-wider text-neutral-500">Find me on</p>
+                        <div className="flex gap-3">
+                            <a href="https://github.com/msaimraz" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-neutral-400 transition-colors hover:border-white/30 hover:text-white"><Github size={18} /></a>
+                            <a href="https://linkedin.com/in/m-saim-raza" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-neutral-400 transition-colors hover:border-white/30 hover:text-white"><Linkedin size={18} /></a>
+                            <a href="https://upwork.com/freelancers/msaimraz" target="_blank" rel="noopener noreferrer" aria-label="Upwork" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-sm font-bold text-neutral-400 transition-colors hover:border-white/30 hover:text-white">Up</a>
+                        </div>
+                    </Card>
+
+                    {/* Availability CTA */}
+                    <Card index={6} className="col-span-2 flex items-center justify-between gap-4 lg:col-span-2">
+                        <p className="text-lg font-medium text-white">Have something to build?</p>
+                        <Link href="/contact" className="group/link inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-black transition-transform hover:scale-105">
+                            Let&apos;s talk
+                            <ArrowRight className="h-4 w-4 transition-transform group-hover/link:translate-x-1" />
+                        </Link>
+                    </Card>
+                </motion.div>
+            </section>
+
+            {/* Values */}
+            <section className="container mx-auto px-6 pb-28">
+                <span className="text-sm font-semibold uppercase tracking-[0.2em] text-aurora">What I value</span>
+                <h2 className="mb-12 mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight text-white md:text-5xl">
+                    The principles behind the work
+                </h2>
+                <div className="grid gap-6 md:grid-cols-3">
+                    {values.map((v, i) => (
+                        <motion.div
+                            key={v.title}
+                            initial={{ opacity: 0, y: 24 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, margin: "-60px" }}
+                            transition={{ duration: 0.5, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                        >
+                            <div className="mb-5 flex items-center gap-4">
+                                <span className={`font-mono text-sm ${accents[i % accents.length].text}`}>{String(i + 1).padStart(2, "0")}</span>
+                                <span className="h-px flex-1 bg-white/10" />
+                                <span className={`flex h-9 w-9 items-center justify-center rounded-lg border ${accents[i % accents.length].iconBox} ${accents[i % accents.length].text}`}>
+                                    <v.icon className="h-4 w-4" />
+                                </span>
+                            </div>
+                            <h3 className="mb-2 font-display text-2xl font-bold text-white">{v.title}</h3>
+                            <p className="leading-relaxed text-neutral-400">{v.desc}</p>
+                        </motion.div>
+                    ))}
+                </div>
+            </section>
+
+            {/* Experience & Education */}
+            <section className="container mx-auto px-6 pb-28">
+                <span className="text-sm font-semibold uppercase tracking-[0.2em] text-aurora">Background</span>
+                <h2 className="mb-12 mt-3 font-display text-3xl font-bold tracking-tight text-white md:text-5xl">
+                    Experience &amp; education
+                </h2>
+                <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
                     <div>
-                        <h2 className="text-3xl font-bold font-display text-white mb-16">My Journey</h2>
-                        <Timeline />
+                        <h3 className="mb-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
+                            <Briefcase className="h-4 w-4" /> Experience
+                        </h3>
+                        <div className="space-y-3">
+                            {experience.map((entry, i) => (
+                                <EntryCard key={entry.role} entry={entry} index={i} accent={accents[i % accents.length]} />
+                            ))}
+                        </div>
                     </div>
-
                     <div>
-                        <h2 className="text-3xl font-bold font-display text-white mb-16">Core Philosophy</h2>
-                        <div className="space-y-6">
-                            {[
-                                { title: "User Obsessed", desc: "I don't just build features; I build experiences for real people.", icon: <Layout className="w-6 h-6 text-purple-400" /> },
-                                { title: "Pixel Perfection", desc: "God is in the details. Every margin, color, and animation timing matters.", icon: <Code className="w-6 h-6 text-blue-400" /> },
-                                { title: "Performance First", desc: "A beautiful site is useless if it doesn't load instantly. Speed is a feature.", icon: <Zap className="w-6 h-6 text-yellow-400" /> }
-                            ].map((item, i) => (
-                                <motion.div
-                                    key={i}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: i * 0.1 }}
-                                    className="p-8 rounded-3xl border border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20 transition-all duration-300 group"
-                                >
-                                    <div className="flex items-start gap-4">
-                                        <div className="p-3 rounded-xl bg-white/5 group-hover:bg-white/10 transition-colors">
-                                            {item.icon}
-                                        </div>
-                                        <div>
-                                            <h3 className="text-xl font-bold text-white mb-2">{item.title}</h3>
-                                            <p className="text-neutral-400 leading-relaxed">{item.desc}</p>
-                                        </div>
-                                    </div>
-                                </motion.div>
+                        <h3 className="mb-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
+                            <GraduationCap className="h-4 w-4" /> Education
+                        </h3>
+                        <div className="space-y-3">
+                            {education.map((entry, i) => (
+                                <EntryCard key={entry.role} entry={entry} index={i} accent={accents[(i + 2) % accents.length]} />
                             ))}
                         </div>
                     </div>
                 </div>
+            </section>
 
-                {/* Services Section */}
-                <div className="mt-40">
-                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
-                        <div>
-                            <h2 className="text-3xl font-bold font-display text-white mb-4">Services Offered</h2>
-                            <p className="text-neutral-500 max-w-md">Tailored digital solutions to elevate your brand&apos;s online presence.</p>
-                        </div>
-                        <div className="h-[1px] flex-grow bg-white/10 hidden md:block mx-10 mb-5" />
-                        <Link href="/projects">
-                            <Button variant="outline" className="rounded-full">View My Work <ArrowUpRight className="ml-2 w-4 h-4" /></Button>
-                        </Link>
-                    </div>
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {[
-                            { title: "React / Next.js Development", desc: "Building scalable, high-performance web applications with the latest React & Next.js features.", icon: <Layout /> },
-                            { title: "Figma to Frontend", desc: "Translating complex design systems into pixel-perfect, responsive React components.", icon: <Smartphone /> },
-                            { title: "SaaS Dashboard UI", desc: "Developing data-driven, intuitive dashboards with complex state management.", icon: <Zap /> },
-                            { title: "Landing Pages", desc: "Crafting high-converting, performance-optimized landing pages for startups.", icon: <Layout /> },
-                            { title: "Frontend Optimization", desc: "Improving Core Web Vitals, speed, and overall performance for existing apps.", icon: <Search /> },
-                            { title: "API Integration", desc: "Seamlessly connecting frontends with robust backend architectures and third-party services.", icon: <Database /> }
-                        ].map((service, i) => (
-                            <motion.div
-                                key={i}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: i * 0.05 }}
-                                className="group p-8 rounded-3xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] hover:border-purple-500/30 transition-all duration-300"
-                            >
-                                <div className="mb-6 p-4 rounded-2xl bg-white/5 w-fit text-white group-hover:scale-110 group-hover:bg-purple-500/20 group-hover:text-purple-400 transition-all duration-300">
-                                    {service.icon}
-                                </div>
-                                <h3 className="text-xl font-bold text-white mb-3">{service.title}</h3>
-                                <p className="text-neutral-400 text-sm leading-relaxed">{service.desc}</p>
-                            </motion.div>
-                        ))}
-                    </div>
+            {/* Beyond the code */}
+            <section className="container mx-auto px-6 pb-28">
+                <span className="text-sm font-semibold uppercase tracking-[0.2em] text-aurora">Beyond the code</span>
+                <h2 className="mb-12 mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight text-white md:text-5xl">
+                    What keeps me curious
+                </h2>
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                    {interests.map((item, i) => (
+                        <motion.div
+                            key={item.title}
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, margin: "-60px" }}
+                            transition={{ duration: 0.45, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                            className={`group rounded-3xl border border-white/10 bg-white/[0.02] p-6 transition-all duration-300 ${accents[i % accents.length].border} ${accents[i % accents.length].glow}`}
+                        >
+                            <span className={`mb-5 flex h-11 w-11 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-110 ${accents[i % accents.length].iconBox} ${accents[i % accents.length].text}`}>
+                                <item.icon className="h-5 w-5" />
+                            </span>
+                            <h3 className="mb-2 text-lg font-bold text-white">{item.title}</h3>
+                            <p className="text-sm leading-relaxed text-neutral-400">{item.desc}</p>
+                        </motion.div>
+                    ))}
                 </div>
-            </div>
+            </section>
+
+            {/* Closing CTA — shared with home for a consistent finish */}
+            <CTA />
         </div>
     );
 }

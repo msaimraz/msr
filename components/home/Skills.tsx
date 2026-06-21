@@ -1,75 +1,170 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Code2, Palette, Terminal, Database, Layout, Globe, Cpu, Smartphone, Server, Layers, Box, PenTool } from "lucide-react";
+import { motion, type Variants } from "framer-motion";
+import {
+    Code2, Database, Layout, Globe, Server,
+    Workflow, FileCode, Boxes, Wind, Zap, GitBranch, Triangle,
+} from "lucide-react";
 
-const row1 = [
-    { name: "React", icon: <Layout /> },
-    { name: "Next.js", icon: <Globe /> },
-    { name: "TypeScript", icon: <Code2 /> },
-    { name: "JavaScript", icon: <Code2 /> },
-    { name: "Tailwind CSS", icon: <Palette /> },
-    { name: "Antigravity", icon: <Cpu /> },
+interface Tech {
+    name: string;
+    icon: React.ReactNode;
+}
+
+interface Category {
+    label: string;
+    blurb: string;
+    accent: string; // css color
+    glow: string; // tailwind shadow color utility
+    border: string; // tailwind hover border util
+    icon: React.ReactNode;
+    techs: Tech[];
+}
+
+const categories: Category[] = [
+    {
+        label: "Frontend",
+        blurb: "Fast, accessible interfaces.",
+        accent: "var(--color-brand-blue)",
+        glow: "group-hover:shadow-[0_0_40px_-12px_var(--color-brand-blue)]",
+        border: "group-hover:border-blue-500/40",
+        icon: <Layout size={20} />,
+        techs: [
+            { name: "React", icon: <Layout size={16} /> },
+            { name: "Next.js", icon: <Globe size={16} /> },
+            { name: "TypeScript", icon: <Code2 size={16} /> },
+            { name: "JavaScript", icon: <FileCode size={16} /> },
+            { name: "Tailwind CSS", icon: <Wind size={16} /> },
+            { name: "Framer Motion", icon: <Zap size={16} /> },
+        ],
+    },
+    {
+        label: "Backend & APIs",
+        blurb: "The logic and services behind the UI.",
+        accent: "var(--color-brand-cyan)",
+        glow: "group-hover:shadow-[0_0_40px_-12px_var(--color-brand-cyan)]",
+        border: "group-hover:border-cyan-400/40",
+        icon: <Server size={20} />,
+        techs: [
+            { name: "Node.js", icon: <Server size={16} /> },
+            { name: "Express", icon: <Server size={16} /> },
+            { name: "PHP", icon: <FileCode size={16} /> },
+            { name: "REST APIs", icon: <Globe size={16} /> },
+            { name: "Prisma", icon: <Boxes size={16} /> },
+            { name: "Supabase", icon: <Database size={16} /> },
+        ],
+    },
+    {
+        label: "Database & DevOps",
+        blurb: "Data, deployment, and automation.",
+        accent: "var(--color-brand-purple)",
+        glow: "group-hover:shadow-[0_0_40px_-12px_var(--color-brand-purple)]",
+        border: "group-hover:border-purple-500/40",
+        icon: <Database size={20} />,
+        techs: [
+            { name: "PostgreSQL", icon: <Database size={16} /> },
+            { name: "MySQL", icon: <Database size={16} /> },
+            { name: "Vercel", icon: <Triangle size={16} /> },
+            { name: "Git & GitHub", icon: <GitBranch size={16} /> },
+            { name: "n8n", icon: <Workflow size={16} /> },
+            { name: "Postman", icon: <Globe size={16} /> },
+        ],
+    },
 ];
 
-const row2 = [
-    { name: "Node.js", icon: <Server /> },
-    { name: "PHP", icon: <Server /> },
-    { name: "Supabase", icon: <Database /> },
-    { name: "Figma", icon: <PenTool /> },
-    { name: "n8n", icon: <Terminal /> },
-    { name: "GitHub", icon: <Box /> },
-];
+const cardVariants: Variants = {
+    hidden: { opacity: 0, y: 40 },
+    visible: (i: number) => ({
+        opacity: 1,
+        y: 0,
+        transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: i * 0.12 },
+    }),
+};
+
+function CategoryCard({ category, index }: { category: Category; index: number }) {
+    return (
+        <motion.div
+            custom={index}
+            variants={cardVariants}
+            className="group relative"
+        >
+            <div
+                className={`relative h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-7 backdrop-blur-md transition-all duration-500 ${category.border} ${category.glow}`}
+            >
+                {/* accent wash */}
+                <div
+                    className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-30"
+                    style={{ background: category.accent }}
+                />
+
+                <div className="relative z-10">
+                    <div className="mb-5 flex items-center gap-3">
+                        <span
+                            className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-black/40"
+                            style={{ color: category.accent }}
+                        >
+                            {category.icon}
+                        </span>
+                        <div>
+                            <h3 className="font-display text-lg font-bold text-white">{category.label}</h3>
+                            <p className="text-xs text-neutral-400">{category.blurb}</p>
+                        </div>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                        {category.techs.map((tech) => (
+                            <span
+                                key={tech.name}
+                                className="group/pill flex items-center gap-2 rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm text-neutral-300 transition-colors duration-300 hover:border-white/30 hover:text-white"
+                            >
+                                <span className="text-neutral-500 transition-colors group-hover/pill:text-white">
+                                    {tech.icon}
+                                </span>
+                                {tech.name}
+                            </span>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </motion.div>
+    );
+}
 
 export default function Skills() {
     return (
-        <section className="py-32 relative z-10 overflow-hidden bg-white/5 backdrop-blur-sm border-y border-white/5">
-            <div className="mb-16 text-center">
-                <h2 className="text-sm font-semibold text-neutral-400 uppercase tracking-widest">Powering Next-Gen Apps With</h2>
-            </div>
+        <section id="skills" className="relative z-10 overflow-hidden py-32">
+            <div className="container mx-auto px-6">
+                {/* Heading */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-80px" }}
+                    transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                    className="mx-auto mb-16 max-w-2xl text-center"
+                >
+                    <span className="text-sm font-semibold uppercase tracking-[0.2em] text-aurora">
+                        Full-Stack Toolkit
+                    </span>
+                    <h2 className="mt-4 font-display text-4xl font-bold tracking-tight text-white md:text-5xl">
+                        The stack powering production apps
+                    </h2>
+                    <p className="mt-4 text-lg leading-relaxed text-neutral-400">
+                        Everything I use to ship products end to end — from database schema
+                        and APIs to the last pixel of the interface.
+                    </p>
+                </motion.div>
 
-            <div className="flex flex-col gap-10">
-                {/* Row 1 - Left */}
-                <div className="relative flex overflow-hidden group">
-                    <div className="flex animate-marquee whitespace-nowrap gap-10">
-                        {[...row1, ...row1, ...row1].map((skill, i) => (
-                            <div key={i} className="flex items-center gap-3 px-8 py-4 rounded-full border border-white/10 bg-black/50 text-white backdrop-blur-md hover:border-purple-500/50 hover:bg-purple-500/10 transition-colors">
-                                <div className="text-neutral-400">{skill.icon}</div>
-                                <span className="text-xl font-bold font-display">{skill.name}</span>
-                            </div>
-                        ))}
-                    </div>
-                    <div className="absolute top-0 flex animate-marquee2 whitespace-nowrap gap-10">
-                        {[...row1, ...row1, ...row1].map((skill, i) => (
-                            <div key={i} className="flex items-center gap-3 px-8 py-4 rounded-full border border-white/10 bg-black/50 text-white backdrop-blur-md hover:border-purple-500/50 hover:bg-purple-500/10 transition-colors">
-                                <div className="text-neutral-400">{skill.icon}</div>
-                                <span className="text-xl font-bold font-display">{skill.name}</span>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Row 2 - Right (Reverse direction simulation needs just different animation name or css) 
-                For simplicity in TailWind without custom config, we use the same marquee but verify config
-            */}
-                <div className="relative flex overflow-hidden group">
-                    <div className="flex animate-marquee-reverse whitespace-nowrap gap-10">
-                        {[...row2, ...row2, ...row2].map((skill, i) => (
-                            <div key={i} className="flex items-center gap-3 px-8 py-4 rounded-full border border-white/10 bg-black/50 text-white backdrop-blur-md hover:border-blue-500/50 hover:bg-blue-500/10 transition-colors">
-                                <div className="text-neutral-400">{skill.icon}</div>
-                                <span className="text-xl font-bold font-display">{skill.name}</span>
-                            </div>
-                        ))}
-                    </div>
-                    <div className="absolute top-0 flex animate-marquee2-reverse whitespace-nowrap gap-10">
-                        {[...row2, ...row2, ...row2].map((skill, i) => (
-                            <div key={i} className="flex items-center gap-3 px-8 py-4 rounded-full border border-white/10 bg-black/50 text-white backdrop-blur-md hover:border-blue-500/50 hover:bg-blue-500/10 transition-colors">
-                                <div className="text-neutral-400">{skill.icon}</div>
-                                <span className="text-xl font-bold font-display">{skill.name}</span>
-                            </div>
-                        ))}
-                    </div>
-                </div>
+                {/* Category grid */}
+                <motion.div
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, margin: "-60px" }}
+                    className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+                >
+                    {categories.map((category, index) => (
+                        <CategoryCard key={category.label} category={category} index={index} />
+                    ))}
+                </motion.div>
             </div>
         </section>
     );

@@ -1,39 +1,63 @@
 "use client";
 
 import ProjectsGrid from "@/components/projects/ProjectsGrid";
+import CTA from "@/components/home/CTA";
+import { projects } from "@/lib/data";
 import { motion } from "framer-motion";
 
 export default function ProjectsPage() {
+    const count = projects.length;
+    const categories = new Set(projects.map((p) => p.category)).size;
+
     return (
-        <div className="min-h-screen pt-32 pb-20 overflow-hidden">
-            {/* Background Decoration */}
-            <div className="fixed inset-0 pointer-events-none -z-10">
-                <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-purple-500/10 rounded-full blur-[120px]" />
-                <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-[120px]" />
+        <div className="relative min-h-screen overflow-hidden pt-32">
+            {/* Aurora + grid backdrop */}
+            <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+                <div className="absolute -top-40 right-0 h-[40rem] w-[40rem] rounded-full bg-brand-purple/15 blur-[140px]" />
+                <div className="absolute top-1/3 -left-40 h-[34rem] w-[34rem] rounded-full bg-brand-blue/12 blur-[140px]" />
+                <div className="absolute bottom-0 left-1/3 h-[30rem] w-[30rem] rounded-full bg-brand-cyan/10 blur-[140px]" />
+                <div className="absolute inset-0 grid-pattern opacity-30" />
             </div>
 
-            <div className="container mx-auto px-6">
-                <div className="mb-24 text-center">
-                    <motion.h1
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.6 }}
-                        className="text-6xl md:text-9xl font-bold font-display text-transparent bg-clip-text bg-gradient-to-b from-white to-white/20 mb-6 tracking-tighter"
-                    >
-                        Selected <br className="md:hidden" /> Works
-                    </motion.h1>
-                    <motion.p
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.3 }}
-                        className="mx-auto max-w-2xl text-xl text-neutral-400"
-                    >
-                        A curated showcase of applications that push the boundaries of what's possible on the web.
-                    </motion.p>
-                </div>
+            <div className="container mx-auto px-6 pb-28">
+                {/* Header */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                    className="mb-16 flex flex-col justify-between gap-8 md:flex-row md:items-end"
+                >
+                    <div className="max-w-2xl">
+                        <span className="text-sm font-semibold uppercase tracking-[0.2em] text-aurora">
+                            Portfolio
+                        </span>
+                        <h1 className="mt-4 font-display text-5xl font-bold tracking-tight text-white md:text-7xl">
+                            Selected Works
+                        </h1>
+                        <p className="mt-5 text-lg leading-relaxed text-neutral-400 md:text-xl">
+                            A curated showcase of production applications — built for startups,
+                            agencies, and enterprises around the world.
+                        </p>
+                    </div>
+
+                    {/* Count chips */}
+                    <div className="flex shrink-0 gap-3">
+                        <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 text-center backdrop-blur-sm">
+                            <p className="font-display text-3xl font-bold text-white">{count}+</p>
+                            <p className="text-xs uppercase tracking-wider text-neutral-500">Projects</p>
+                        </div>
+                        <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 text-center backdrop-blur-sm">
+                            <p className="font-display text-3xl font-bold text-white">{categories}</p>
+                            <p className="text-xs uppercase tracking-wider text-neutral-500">Categories</p>
+                        </div>
+                    </div>
+                </motion.div>
 
                 <ProjectsGrid />
             </div>
+
+            {/* Closing CTA */}
+            <CTA />
         </div>
     );
 }

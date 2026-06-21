@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import SmoothScroll from "@/components/providers/SmoothScroll";
+import AnnouncementBar from "@/components/layout/AnnouncementBar";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { NoiseOverlay } from "@/components/ui/noise-overlay";
 import { CustomCursor } from "@/components/ui/custom-cursor";
+import { ScrollProgress } from "@/components/ui/scroll-progress";
 import ScrollToTop from "@/components/ui/scroll-to-top";
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -82,6 +84,8 @@ export default function RootLayout({
         )}
       >
         <SmoothScroll>
+          <AnnouncementBar />
+          <ScrollProgress />
           <NoiseOverlay />
           <CustomCursor />
           <ScrollToTop />

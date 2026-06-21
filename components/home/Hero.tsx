@@ -1,142 +1,206 @@
 "use client";
 
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useEffect, useState } from "react";
+import {
+    motion,
+    AnimatePresence,
+    useReducedMotion,
+    type Variants,
+} from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { TextReveal } from "@/components/ui/text-reveal";
-import { ArrowRight, Download, Github, Linkedin, Twitter } from "lucide-react";
+import { AuroraBackground } from "@/components/ui/aurora-background";
+import Magnetic from "@/components/ui/magnetic";
+import { useTilt } from "@/hooks/use-tilt";
+import { ArrowRight, Github, Linkedin } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
-export default function Hero() {
-    const x = useMotionValue(0);
-    const y = useMotionValue(0);
+const ROLES = ["Frontend Engineer", "UI Engineer", "Product Engineer"];
 
-    const mouseX = useSpring(x, { stiffness: 500, damping: 100 });
-    const mouseY = useSpring(y, { stiffness: 500, damping: 100 });
+const container: Variants = {
+    hidden: {},
+    visible: {
+        transition: { staggerChildren: 0.08, delayChildren: 0.1 },
+    },
+};
 
-    function handleMouseMove({ clientX, clientY, currentTarget }: React.MouseEvent) {
-        const { left, top, width, height } = currentTarget.getBoundingClientRect();
-        const xPct = (clientX - left) / width - 0.5;
-        const yPct = (clientY - top) / height - 0.5;
-        x.set(xPct);
-        y.set(yPct);
-    }
+const item: Variants = {
+    hidden: { opacity: 0, y: 24 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: { type: "spring", stiffness: 90, damping: 16 },
+    },
+};
 
-    function handleMouseLeave() {
-        x.set(0);
-        y.set(0);
-    }
+function RotatingRole() {
+    const reduceMotion = useReducedMotion();
+    const [index, setIndex] = useState(0);
 
-    const rotateX = useTransform(mouseY, [-0.5, 0.5], [10, -10]);
-    const rotateY = useTransform(mouseX, [-0.5, 0.5], [-10, 10]);
+    useEffect(() => {
+        if (reduceMotion) return;
+        const id = setInterval(() => setIndex((i) => (i + 1) % ROLES.length), 2600);
+        return () => clearInterval(id);
+    }, [reduceMotion]);
 
     return (
-        <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
-            {/* Background Gradients */}
-            <div className="absolute inset-0 z-0">
-                <div className="absolute top-[10%] left-[10%] h-[400px] w-[400px] rounded-full bg-purple-600/20 blur-[100px] animate-pulse" />
-                <div className="absolute bottom-[10%] right-[10%] h-[400px] w-[400px] rounded-full bg-blue-600/20 blur-[100px] animate-pulse" />
-            </div>
+        <span className="relative inline-grid overflow-hidden">
+            <AnimatePresence mode="popLayout" initial={false}>
+                <motion.span
+                    key={ROLES[index]}
+                    initial={{ y: "100%", opacity: 0 }}
+                    animate={{ y: "0%", opacity: 1 }}
+                    exit={{ y: "-100%", opacity: 0 }}
+                    transition={{ type: "spring", stiffness: 120, damping: 18 }}
+                    className="text-aurora col-start-1 row-start-1 whitespace-nowrap font-display font-semibold"
+                >
+                    {ROLES[index]}
+                </motion.span>
+            </AnimatePresence>
+        </span>
+    );
+}
 
-            <div className="container mx-auto px-6 relative z-10">
-                <div className="grid lg:grid-cols-2 gap-12 items-center">
+export default function Hero() {
+    // 3D tilt for the portrait card (shared hook)
+    const { rotateX, rotateY, onMouseMove, onMouseLeave, enabled } = useTilt({ max: 10 });
 
+    return (
+        <section className="relative flex min-h-screen items-center justify-center overflow-hidden pt-20">
+            <AuroraBackground />
+
+            <div className="container relative z-10 mx-auto px-6">
+                <div className="grid items-center gap-12 lg:grid-cols-2">
                     {/* Left Content */}
-                    <div className="text-center lg:text-left order-2 lg:order-1">
-                        <motion.div
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 0.2 }}
-                            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-sm text-neutral-400 mb-6 backdrop-blur-md"
-                        >
-                            <span className="relative flex h-2 w-2">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                    <motion.div
+                        variants={container}
+                        initial="hidden"
+                        animate="visible"
+                        className="order-1 text-center lg:text-left"
+                    >
+                        {/* Animated availability badge */}
+                        <motion.div variants={item} className="mb-6 inline-flex">
+                            <span className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-neutral-300 backdrop-blur-md transition-colors hover:border-green-500/40">
+                                <span className="relative flex h-2 w-2">
+                                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
+                                    <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
+                                </span>
+                                Available for freelance &amp; select remote roles
                             </span>
-                            Available for freelance & select remote opportunities
                         </motion.div>
 
-                        <h1 className="text-5xl md:text-7xl font-bold font-display text-white leading-[1.1] mb-6 tracking-tight">
-                            Frontend Engineer <br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-blue-400">Building Scalable</span> <br />
-                            Web Applications.
+                        <motion.div
+                            variants={item}
+                            className="mb-4 flex items-center justify-center gap-2 text-base font-medium sm:text-lg lg:justify-start"
+                        >
+                            <span className="text-neutral-500">I&apos;m a</span>
+                            <RotatingRole />
+                        </motion.div>
+
+                        <h1 className="mb-6 font-display text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] font-bold leading-[1.04] tracking-tight text-white">
+                            <motion.span variants={item} className="block">
+                                Building <span className="text-aurora">scalable</span>
+                            </motion.span>
+                            <motion.span variants={item} className="block">
+                                web applications.
+                            </motion.span>
                         </h1>
 
-                        <p className="text-xl text-neutral-400 mb-10 max-w-lg mx-auto lg:mx-0 leading-relaxed">
-                            3+ years building responsive, production-ready interfaces for startups, agencies, and international clients using <span className="text-white">React & Next.js</span>.
-                        </p>
-
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                            <Link href="/projects">
-                                <Button as="div" size="lg" className="group relative overflow-hidden bg-white text-black hover:bg-white/90 transition-all duration-300 cursor-pointer">
-                                    <span className="relative z-10 flex items-center">
-                                        View Projects
-                                        <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                                    </span>
-                                    <motion.div
-                                        className="absolute inset-0 z-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
-                                        initial={{ x: '-100%' }}
-                                        whileHover={{ x: '100%' }}
-                                        transition={{ duration: 0.5 }}
-                                    />
-                                </Button>
-                            </Link>
-                            <Link href="/contact">
-                                <Button as="div" variant="secondary" size="lg" className="backdrop-blur-xl bg-white/5 border-white/10 hover:bg-white/10 cursor-pointer">
-                                    Let&apos;s Work Together
-                                </Button>
-                            </Link>
-                        </div>
-
-                        <div className="mt-12 flex items-center justify-center lg:justify-start gap-6 text-neutral-500">
-                            <a href="https://github.com/msaimraz" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors"><Github size={24} /></a>
-                            <a href="https://linkedin.com/in/m-saim-raza" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors"><Linkedin size={24} /></a>
-                            <a href="https://upwork.com/freelancers/msaimraz" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
-                                <span className="font-bold text-lg">Up</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    {/* Right Image (3D Tilt) */}
-                    <div className="relative order-1 lg:order-2 flex justify-center" onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
-                        <motion.div
-                            style={{
-                                rotateX,
-                                rotateY,
-                                transformStyle: "preserve-3d",
-                            }}
-                            initial={{ opacity: 0, scale: 0.8 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.8 }}
-                            className="relative w-[350px] h-[450px] md:w-[450px] md:h-[550px] bg-neutral-900 rounded-[30px] border border-white/10 shadow-2xl"
+                        <motion.p
+                            variants={item}
+                            className="mx-auto mb-10 max-w-lg text-lg leading-relaxed text-neutral-300 sm:text-xl lg:mx-0"
                         >
-                            <div
-                                className="absolute inset-0 rounded-[30px] overflow-hidden transform translate-z-[20px]"
-                                style={{ transform: "translateZ(20px)" }}
-                            >
-                                <Image
-                                    src="/assets/office.jpg"
-                                    alt="Muhammad Saim Raza"
-                                    fill
-                                    className="object-cover"
-                                />
+                            3+ years crafting responsive, production-ready interfaces for
+                            startups, agencies, and international clients with{" "}
+                            <span className="text-white">React &amp; Next.js</span>.
+                        </motion.p>
+
+                        <motion.div
+                            variants={item}
+                            className="flex flex-col justify-center gap-4 sm:flex-row lg:justify-start"
+                        >
+                            <Magnetic>
+                                <Link href="/projects">
+                                    <Button
+                                        as="div"
+                                        size="lg"
+                                        className="group relative overflow-hidden bg-white text-black transition-all duration-300 hover:bg-white/90"
+                                    >
+                                        <span className="relative z-10 flex items-center">
+                                            View Projects
+                                            <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                                        </span>
+                                        <motion.div
+                                            className="absolute inset-0 z-0 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                                            initial={{ x: "-100%" }}
+                                            whileHover={{ x: "100%" }}
+                                            transition={{ duration: 0.6 }}
+                                        />
+                                    </Button>
+                                </Link>
+                            </Magnetic>
+                            <Magnetic>
+                                <Link href="/contact">
+                                    <Button
+                                        as="div"
+                                        variant="secondary"
+                                        size="lg"
+                                        className="border-white/10 bg-white/5 backdrop-blur-xl hover:bg-white/10"
+                                    >
+                                        Let&apos;s Work Together
+                                    </Button>
+                                </Link>
+                            </Magnetic>
+                        </motion.div>
+
+                        <motion.div
+                            variants={item}
+                            className="mt-12 flex items-center justify-center gap-6 text-neutral-500 lg:justify-start"
+                        >
+                            <a href="https://github.com/msaimraz" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">
+                                <Github size={24} />
+                            </a>
+                            <a href="https://linkedin.com/in/m-saim-raza" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">
+                                <Linkedin size={24} />
+                            </a>
+                            <a href="https://upwork.com/freelancers/msaimraz" target="_blank" rel="noopener noreferrer" className="text-lg font-bold transition-colors hover:text-white">
+                                Up
+                            </a>
+                        </motion.div>
+                    </motion.div>
+
+                    {/* Right portrait (3D tilt) */}
+                    <div
+                        className="relative order-2 flex justify-center"
+                        style={{ perspective: 1000 }}
+                        onMouseMove={onMouseMove}
+                        onMouseLeave={onMouseLeave}
+                    >
+                        <motion.div
+                            style={enabled ? { rotateX, rotateY, transformStyle: "preserve-3d" } : undefined}
+                            initial={{ opacity: 0, scale: 0.85 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                            className="relative h-[360px] w-[290px] rounded-[30px] border border-white/10 bg-neutral-900 shadow-2xl sm:h-[450px] sm:w-[350px] md:h-[550px] md:w-[450px]"
+                        >
+                            <div className="absolute inset-0 overflow-hidden rounded-[30px]" style={{ transform: "translateZ(20px)" }}>
+                                <Image src="/assets/office.jpg" alt="Muhammad Saim Raza" fill className="object-cover" priority />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                             </div>
 
-                            {/* Floating Elements */}
                             <motion.div
                                 style={{ transform: "translateZ(60px)" }}
-                                className="absolute top-10 -right-10 bg-black/50 backdrop-blur-md p-4 rounded-2xl border border-white/10 shadow-xl"
+                                className="absolute -right-10 top-10 rounded-2xl border border-white/10 bg-black/50 p-4 shadow-xl backdrop-blur-md"
                             >
                                 <div className="flex items-center gap-3">
-                                    <div className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
+                                    <div className="h-2 w-2 animate-pulse rounded-full bg-green-500" />
                                     <span className="text-sm font-medium text-white">10+ Production Projects</span>
                                 </div>
                             </motion.div>
 
                             <motion.div
                                 style={{ transform: "translateZ(80px)" }}
-                                className="absolute bottom-20 -left-10 bg-black/50 backdrop-blur-md p-4 rounded-2xl border border-white/10 shadow-xl"
+                                className="absolute -left-10 bottom-20 rounded-2xl border border-white/10 bg-black/50 p-4 shadow-xl backdrop-blur-md"
                             >
                                 <div className="flex items-center gap-3">
                                     <span className="text-2xl">🌍</span>
@@ -150,6 +214,22 @@ export default function Hero() {
                     </div>
                 </div>
             </div>
+
+            {/* Scroll cue */}
+            <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1.2 }}
+                className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 md:block"
+            >
+                <div className="flex h-10 w-6 items-start justify-center rounded-full border border-white/20 p-1.5">
+                    <motion.div
+                        animate={{ y: [0, 8, 0] }}
+                        transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+                        className="h-1.5 w-1.5 rounded-full bg-white/70"
+                    />
+                </div>
+            </motion.div>
         </section>
     );
 }

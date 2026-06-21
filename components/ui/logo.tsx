@@ -1,7 +1,4 @@
-"use client";
-
 import { cn } from "@/lib/utils";
-import { motion } from "framer-motion";
 
 interface LogoProps {
     className?: string;
@@ -11,22 +8,35 @@ interface LogoProps {
 export default function Logo({ className, showText = true }: LogoProps) {
     return (
         <div className={cn("flex items-center gap-3", className)}>
-            {/* Hexagon Icon */}
-            <div className="relative w-10 h-10 flex items-center justify-center">
+            {/* Icon */}
+            <div className="relative h-10 w-10">
+                {/* glow bloom on hover */}
+                <div className="absolute inset-1 rounded-[10px] bg-gradient-to-br from-brand-purple to-brand-cyan opacity-40 blur-md transition-all duration-300 group-hover:inset-0 group-hover:opacity-90" />
                 <svg
                     viewBox="0 0 100 100"
-                    className="absolute inset-0 w-full h-full fill-purple-600 drop-shadow-[0_0_8px_rgba(168,85,247,0.5)]"
+                    className="relative h-full w-full transition-transform duration-500 ease-out group-hover:scale-110"
                 >
-                    <path d="M50 5 L90 27.5 L90 72.5 L50 95 L10 72.5 L10 27.5 Z" />
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stopColor="var(--color-brand-purple)" />
+                            <stop offset="55%" stopColor="var(--color-brand-blue)" />
+                            <stop offset="100%" stopColor="var(--color-brand-cyan)" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M50 5 L90 27.5 L90 72.5 L50 95 L10 72.5 L10 27.5 Z" fill="url(#logoGrad)" />
                 </svg>
-                <code className="relative z-10 text-white font-bold text-xs mt-0.5">{"</>"}</code>
+                <code className="absolute inset-0 z-10 flex items-center justify-center text-xs font-bold text-white">
+                    {"</>"}
+                </code>
             </div>
 
-            {/* Logo Text */}
+            {/* Text */}
             {showText && (
                 <div className="flex flex-col leading-none">
-                    <span className="text-2xl font-bold tracking-tight text-white font-display">MSR</span>
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-neutral-500 font-medium whitespace-nowrap">
+                    <span className="bg-gradient-to-r from-white to-white bg-clip-text font-display text-2xl font-bold tracking-tight text-transparent transition-[background-image] duration-300 group-hover:from-brand-purple group-hover:to-brand-cyan">
+                        MSR
+                    </span>
+                    <span className="whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-500">
                         Muhammad Saim Raza
                     </span>
                 </div>

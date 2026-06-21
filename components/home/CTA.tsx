@@ -1,45 +1,74 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import Magnetic from "@/components/ui/magnetic";
+import { ArrowRight, Clock } from "lucide-react";
 import Link from "next/link";
-import { useRef } from "react";
 
 export default function CTA() {
-    const containerRef = useRef(null);
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ["start end", "end start"]
-    });
-
-    const y = useTransform(scrollYProgress, [0, 1], [0, -100]);
-
     return (
-        <section className="py-40 relative overflow-hidden" ref={containerRef}>
-            {/* Dynamic Background */}
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent to-purple-900/10" />
+        <section id="cta" className="relative z-10 px-6 py-20">
+            <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                className="container mx-auto"
+            >
+                <div className="relative flex flex-col items-center gap-8 overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.01] px-8 py-10 text-center lg:flex-row lg:items-center lg:justify-between lg:px-12 lg:py-12 lg:text-left">
+                    {/* Contained aurora + grid */}
+                    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+                        <div className="absolute -top-1/2 left-1/4 h-[26rem] w-[26rem] rounded-full bg-brand-purple/25 blur-[110px] aurora-blob" />
+                        <div className="absolute -bottom-1/2 right-1/4 h-[24rem] w-[24rem] rounded-full bg-brand-blue/20 blur-[110px] aurora-blob" style={{ animationDelay: "-8s" }} />
+                        <div className="absolute inset-0 grid-pattern opacity-40" />
+                    </div>
 
-            <motion.div style={{ y }} className="container mx-auto px-6 text-center relative z-10">
-                <h2 className="text-5xl md:text-7xl font-bold font-display text-white mb-10 tracking-tighter leading-tight">
-                    Building a modern <br /> website or <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-blue-500">SaaS product?</span>
-                </h2>
+                    {/* Copy */}
+                    <div className="max-w-xl">
+                        <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-neutral-300 backdrop-blur-md">
+                            <span className="relative flex h-2 w-2">
+                                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
+                                <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
+                            </span>
+                            Available for new projects
+                        </span>
+                        <h2 className="font-display text-3xl font-bold leading-[1.1] tracking-tight text-white md:text-4xl">
+                            Let&apos;s build something <span className="text-aurora">exceptional</span>.
+                        </h2>
+                    </div>
 
-                <p className="text-xl text-neutral-400 max-w-2xl mx-auto mb-16">
-                    I help startups and businesses build fast, scalable frontend experiences using React & Next.js. Available for freelance & select remote opportunities.
-                </p>
-
-                <div className="flex flex-col sm:flex-row gap-6 justify-center">
-                    <Link href="/contact">
-                        <Button as="div" size="lg" className="h-20 px-12 text-xl rounded-full bg-white text-black hover:scale-105 transition-transform duration-300 shadow-[0_0_50px_rgba(255,255,255,0.2)] cursor-pointer">
-                            Let&apos;s Talk <ArrowRight className="ml-3 h-6 w-6" />
-                        </Button>
-                    </Link>
-                    <Link href="/projects">
-                        <Button as="div" variant="outline" size="lg" className="h-20 px-12 text-xl rounded-full border-white/10 hover:bg-white/5 text-white cursor-pointer transition-all duration-300">
-                            View Projects
-                        </Button>
-                    </Link>
+                    {/* Actions */}
+                    <div className="flex shrink-0 flex-col items-center gap-3 lg:items-end">
+                        <div className="flex flex-col gap-3 sm:flex-row">
+                            <Magnetic>
+                                <Link href="/contact">
+                                    <Button
+                                        as="div"
+                                        className="group h-14 cursor-pointer rounded-full bg-white px-8 text-base text-black shadow-[0_0_40px_-14px_rgba(255,255,255,0.6)] transition-all duration-300 hover:bg-white/90"
+                                    >
+                                        Start a project
+                                        <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                                    </Button>
+                                </Link>
+                            </Magnetic>
+                            <Magnetic>
+                                <a href="mailto:msraza.02@gmail.com">
+                                    <Button
+                                        as="div"
+                                        variant="secondary"
+                                        className="h-14 cursor-pointer rounded-full border-white/10 bg-white/5 px-8 text-base text-white backdrop-blur-xl hover:bg-white/10"
+                                    >
+                                        Email me
+                                    </Button>
+                                </a>
+                            </Magnetic>
+                        </div>
+                        <span className="inline-flex items-center gap-1.5 text-xs text-neutral-500 lg:mt-1">
+                            <Clock className="h-3.5 w-3.5 text-neutral-600" />
+                            Usually replies within a day
+                        </span>
+                    </div>
                 </div>
             </motion.div>
         </section>

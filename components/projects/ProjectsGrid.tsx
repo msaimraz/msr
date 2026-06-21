@@ -3,93 +3,152 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { projects } from "@/lib/data";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { projects, type Project } from "@/lib/data";
+import { useTilt } from "@/hooks/use-tilt";
+import { cn } from "@/lib/utils";
+
+const shot = (url: string) => `https://s0.wp.com/mshots/v1/${encodeURIComponent(url)}?w=1200`;
+
+function ShowcaseRow({ project, index }: { project: Project; index: number }) {
+    const { rotateX, rotateY, onMouseMove, onMouseLeave, enabled } = useTilt({ max: 5 });
+    const even = index % 2 === 0;
+
+    return (
+        <motion.div
+            layout
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16"
+        >
+            {/* Image */}
+            <div
+                className={cn("order-1", even ? "lg:order-1" : "lg:order-2")}
+                style={{ perspective: 1200 }}
+                onMouseMove={onMouseMove}
+                onMouseLeave={onMouseLeave}
+            >
+                <Link href={`/projects/${project.id}`} className="block">
+                    <motion.div
+                        style={enabled ? { rotateX, rotateY, transformStyle: "preserve-3d" } : undefined}
+                        className="group relative aspect-[16/11] overflow-hidden rounded-3xl border border-white/10 bg-neutral-900 shadow-2xl shadow-black/40"
+                    >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                            src={project.coverImage || shot(project.url)}
+                            alt={project.title}
+                            loading="lazy"
+                            className="h-full w-full scale-100 object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                        {/* accent glow on hover */}
+                        <div className={cn("pointer-events-none absolute -inset-px rounded-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-gradient-to-br", project.color)} style={{ mixBlendMode: "overlay" }} />
+                        <span className="absolute left-5 top-5 font-mono text-5xl font-bold text-white/80 drop-shadow-lg">
+                            {String(index + 1).padStart(2, "0")}
+                        </span>
+                    </motion.div>
+                </Link>
+            </div>
+
+            {/* Content */}
+            <div className={cn("order-2", even ? "lg:order-2" : "lg:order-1")}>
+                <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                    <span className={cn("bg-gradient-to-r bg-clip-text font-bold uppercase tracking-[0.2em] text-transparent", project.color)}>
+                        {project.category}
+                    </span>
+                    {project.year && <span className="text-neutral-600">·</span>}
+                    {project.year && <span className="text-neutral-500">{project.year}</span>}
+                </div>
+
+                <h3 className="font-display text-3xl font-bold leading-tight tracking-tight text-white lg:text-4xl">
+                    {project.title}
+                </h3>
+
+                {(project.client || project.role) && (
+                    <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-xs text-neutral-500">
+                        {project.client && <span><span className="text-white/40">Client</span> · {project.client}</span>}
+                        {project.role && <span><span className="text-white/40">Role</span> · {project.role}</span>}
+                    </div>
+                )}
+
+                <p className="mt-5 max-w-lg text-base leading-relaxed text-neutral-400">
+                    {project.description}
+                </p>
+
+                <div className="mt-6 flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                        <span key={tag} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-neutral-300">
+                            {tag}
+                        </span>
+                    ))}
+                </div>
+
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <Link href={`/projects/${project.id}`} className="group inline-flex items-center gap-2 text-sm font-medium text-white">
+                        <span className="border-b border-white/25 pb-0.5 transition-colors group-hover:border-white">Case study</span>
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </Link>
+                    <a href={project.url} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 text-sm font-medium text-neutral-400 transition-colors hover:text-white">
+                        Live site
+                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </a>
+                </div>
+            </div>
+        </motion.div>
+    );
+}
 
 export default function ProjectsGrid() {
     const [filter, setFilter] = useState("All");
-
-    // Extract unique categories
-    const categories = ["All", ...Array.from(new Set(projects.map(p => p.category)))];
-
-    const filteredProjects = projects.filter(
-        (project) => filter === "All" || project.category === filter
-    );
+    const categories = ["All", ...Array.from(new Set(projects.map((p) => p.category)))];
+    const filtered = projects.filter((p) => filter === "All" || p.category === filter);
+    const countFor = (cat: string) => (cat === "All" ? projects.length : projects.filter((p) => p.category === cat).length);
 
     return (
         <div>
-            {/* Filter Tabs */}
-            <div className="mb-12 flex flex-wrap justify-center gap-4">
-                {categories.map((cat) => (
-                    <button
-                        key={cat}
-                        onClick={() => setFilter(cat)}
-                        className={`rounded-full px-6 py-2 text-sm transition-all ${filter === cat
-                            ? "bg-white text-black font-medium"
-                            : "bg-white/5 text-white/60 hover:bg-white/10 hover:text-white"
-                            }`}
-                    >
-                        {cat}
-                    </button>
-                ))}
+            {/* Filter tabs */}
+            <div className="mb-16 flex flex-wrap gap-2.5">
+                {categories.map((cat) => {
+                    const active = filter === cat;
+                    return (
+                        <button
+                            key={cat}
+                            onClick={() => setFilter(cat)}
+                            className={cn(
+                                "relative rounded-full border px-5 py-2.5 text-sm font-medium transition-colors duration-300",
+                                active
+                                    ? "border-transparent text-black"
+                                    : "border-white/10 bg-white/[0.03] text-white/60 backdrop-blur-sm hover:border-white/25 hover:text-white"
+                            )}
+                        >
+                            {active && (
+                                <motion.span
+                                    layoutId="projectFilter"
+                                    className="absolute inset-0 rounded-full bg-white shadow-[0_0_25px_-6px_rgba(255,255,255,0.5)]"
+                                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                                />
+                            )}
+                            <span className="relative z-10 flex items-center gap-2">
+                                {cat}
+                                <span className={cn("font-mono text-xs tabular-nums", active ? "text-black/40" : "text-white/30")}>
+                                    {String(countFor(cat)).padStart(2, "0")}
+                                </span>
+                            </span>
+                        </button>
+                    );
+                })}
             </div>
 
-            {/* Grid */}
-            <motion.div layout className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-                <AnimatePresence>
-                    {filteredProjects.map((project) => {
-                        const screenshotUrl = `https://s0.wp.com/mshots/v1/${encodeURIComponent(project.url)}?w=800`;
-
-                        return (
-                            <motion.div
-                                layout
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                exit={{ opacity: 0, scale: 0.9 }}
-                                transition={{ duration: 0.3 }}
-                                key={project.id}
-                            >
-                                <Link href={`/projects/${project.id}`} className="group block h-full">
-                                    <div className="relative h-full overflow-hidden rounded-3xl border border-white/10 bg-neutral-900/50 transition-all hover:border-white/20">
-                                        <div
-                                            className={`absolute inset-0 bg-gradient-to-br ${project.color} opacity-0 transition-opacity duration-500 group-hover:opacity-100`}
-                                        />
-
-                                        <div className="relative z-10 p-6 flex flex-col h-full">
-                                            <div className="aspect-[4/3] mb-6 w-full overflow-hidden rounded-xl bg-neutral-800 relative">
-                                                {/* Automated Screenshot */}
-                                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                                <img
-                                                    src={screenshotUrl}
-                                                    alt={project.title}
-                                                    className="object-cover w-full h-full opacity-60 group-hover:opacity-100 transition-opacity duration-500"
-                                                />
-                                            </div>
-
-                                            <div className="flex items-start justify-between">
-                                                <h3 className="text-xl font-bold font-display text-white group-hover:underline decoration-white/30 underline-offset-4">
-                                                    {project.title}
-                                                </h3>
-                                                <ArrowUpRight className="text-white/40 transition-colors group-hover:text-white" />
-                                            </div>
-                                            <p className="mt-2 text-sm text-neutral-400 line-clamp-2">{project.description}</p>
-
-                                            <div className="mt-4 flex flex-wrap gap-2">
-                                                {project.tags.slice(0, 3).map(tag => (
-                                                    <span key={tag} className="text-xs text-white/50 bg-white/5 px-2 py-1 rounded-md">
-                                                        {tag}
-                                                    </span>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    </div>
-                                </Link>
-                            </motion.div>
-                        )
-                    })}
+            {/* Showcase */}
+            <motion.div layout className="space-y-24 lg:space-y-32">
+                <AnimatePresence mode="popLayout">
+                    {filtered.map((project, i) => (
+                        <ShowcaseRow key={project.id} project={project} index={i} />
+                    ))}
                 </AnimatePresence>
             </motion.div>
         </div>
     );
 }
-

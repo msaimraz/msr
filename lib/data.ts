@@ -4,6 +4,7 @@ export interface Project {
     category: "Enterprise" | "Web App" | "E-commerce" | "Corporate";
     url: string; // Live URL
     repo?: string;
+    coverImage?: string;
     description: string;
     fullDescription?: string;
     tags: string[];
@@ -19,16 +20,45 @@ export interface Project {
 
 export const projects: Project[] = [
     {
+        id: "zenfia-store",
+        title: "Zenfia Store",
+        category: "E-commerce",
+        url: "https://www.zenfia.online",
+        repo: "https://github.com/msaimraz",
+        coverImage: "/assets/projects/zenfia.png",
+        description: "Design-forward e-commerce store for curated stickers, bookmarks, crochets, and 3D-printed artifacts.",
+        fullDescription: "A modern, aesthetic-first online store for Zenfia — a Varanasi-based lifestyle brand selling curated stickers, bookmarks, crochets, and 3D-printed collectibles. The store pairs a playful, Gen-Z brand voice with a fast, headless commerce experience.",
+        tags: ["Next.js", "React", "Tailwind", "Cloudflare R2"],
+        color: "from-pink-500 to-rose-500",
+        year: "2026",
+        client: "Zenfia",
+        role: "Full-Stack Developer",
+        problem: "Zenfia needed an online presence that felt as crafted as its products — fast, mobile-first, and easy to browse across very different product lines, without a heavy, slow storefront platform.",
+        solution: "Built a headless storefront with a clean catalog, category filtering, and a new-arrivals showcase, serving media from Cloudflare R2 for snappy global loads and a polished, brand-aligned experience.",
+        responsibilities: [
+            "Responsive storefront development",
+            "Category & product filtering",
+            "Gallery & new-arrivals UI",
+            "Social and asset integrations",
+        ],
+        keyImplementation: [
+            "Headless commerce architecture for speed",
+            "Cloudflare R2 asset delivery & optimization",
+            "Reusable, brand-themed UI component system",
+        ],
+    },
+    {
         id: "sap-stock-platform",
         title: "SAP Stock Agent Platform",
         category: "Enterprise",
         url: "https://sap.bydansam.com",
         repo: "https://github.com/msaimraz",
+        coverImage: "/assets/projects/sap.png",
         description: "Secure stock management platform with role-based access, real-time dashboards, and SAP integration.",
         fullDescription: "A robust enterprise portal designed for stock agents to interact with SAP Business ByDesign. This platform serves as a critical bridge between stock agents and the core ERP system, facilitating real-time data exchange and inventory management.",
         tags: ["Next.js", "Supabase", "SAP API", "Tailwind"],
         color: "from-blue-600 to-cyan-500",
-        year: "2024",
+        year: "2026",
         client: "Finance Partners",
         role: "Frontend Lead",
         problem: "Stock agents relied on manual, disjointed processes to access inventory data, leading to delays and data discrepancies.",
@@ -50,12 +80,13 @@ export const projects: Project[] = [
         title: "Itnnovator Agency",
         category: "Corporate",
         url: "https://itnnovator.com",
+        coverImage: "/assets/projects/itnnovator.png",
         repo: "https://github.com/msaimraz",
         description: "High-performance agency platform featuring advanced motion design and headless architecture.",
         fullDescription: "A high-performance corporate website for Itnnovator, a forward-thinking technology agency. Built with a focus on speed, interactivity, and modern design principles.",
         tags: ["React", "Framer Motion", "Next.js", "Tailwind"],
         color: "from-purple-500 to-indigo-500",
-        year: "2024",
+        year: "2025",
         client: "Itnnovator",
         role: "Lead Developer",
         problem: "The client needed a digital presence that reflected their innovative approach, requiring high-end animations without sacrificing performance.",
@@ -78,11 +109,12 @@ export const projects: Project[] = [
         category: "Enterprise",
         url: "https://edschool.pk",
         repo: "https://github.com/msaimraz",
+        coverImage: "/assets/projects/ed-school.png",
         description: "Comprehensive Learning Management System automating academic workflows and student data management.",
         fullDescription: "A comprehensive LMS and ERP for the Engineers & Doctors School. This platform digitizes the entire academic lifecycle, from enrollment to automated result generation.",
         tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma"],
         color: "from-green-500 to-emerald-500",
-        year: "2023",
+        year: "2026",
         client: "ED Schools",
         role: "Full Stack Developer",
         problem: "Paper-based administrative processes were causing significant overhead and frequent errors in record keeping.",
@@ -99,42 +131,44 @@ export const projects: Project[] = [
             "Real-time student progress tracking"
         ]
     },
-    {
-        id: "smart-dental-compliance",
-        title: "Smart Dental SaaS",
-        category: "Web App",
-        url: "https://smartdentalcompliance.com",
-        description: "UK-based SaaS platform for dental compliance, HR, and audit management.",
-        fullDescription: "A specialized SaaS application for the UK dental sector, helping practices manage CQC compliance, audits, and HR tasks.",
-        tags: ["React", "Node.js", "SaaS", "AWS"],
-        color: "from-teal-500 to-green-500",
-        year: "2023",
-        client: "Smart Dental Compliance",
-        role: "Frontend Developer",
-        problem: "Dental practices struggled with manual compliance tracking, risking regulatory fines and operational friction.",
-        solution: "Developed an automated dashboard with compliance checklists, document management, and digital audit trails.",
-        responsibilities: [
-            "Dashboard UI/UX development",
-            "Complex form state management",
-            "Document management system",
-            "Compliance reporting tools"
-        ],
-        keyImplementation: [
-            "Custom audit trail tracking",
-            "Secure file upload & storage",
-            "Interactive compliance checklists"
-        ]
-    },
+    // {
+    //     id: "smart-dental-compliance",
+    //     title: "Smart Dental SaaS",
+    //     category: "Web App",
+    //     url: "https://smartdentalcompliance.com",
+    //     coverImage: "/assets/projects/smart-dental-compliance.png",
+    //     description: "UK-based SaaS platform for dental compliance, HR, and audit management.",
+    //     fullDescription: "A specialized SaaS application for the UK dental sector, helping practices manage CQC compliance, audits, and HR tasks.",
+    //     tags: ["React", "Node.js", "SaaS", "AWS"],
+    //     color: "from-teal-500 to-green-500",
+    //     year: "2023",
+    //     client: "Smart Dental Compliance",
+    //     role: "Frontend Developer",
+    //     problem: "Dental practices struggled with manual compliance tracking, risking regulatory fines and operational friction.",
+    //     solution: "Developed an automated dashboard with compliance checklists, document management, and digital audit trails.",
+    //     responsibilities: [
+    //         "Dashboard UI/UX development",
+    //         "Complex form state management",
+    //         "Document management system",
+    //         "Compliance reporting tools"
+    //     ],
+    //     keyImplementation: [
+    //         "Custom audit trail tracking",
+    //         "Secure file upload & storage",
+    //         "Interactive compliance checklists"
+    //     ]
+    // },
     {
         id: "ethletia",
         title: "Ethletia Store",
         category: "E-commerce",
         url: "https://ethletia.com",
+        coverImage: "/assets/projects/ethletia.png",
         description: "Mobile-first e-commerce storefront for a premium fitness brand.",
         fullDescription: "A direct-to-consumer e-commerce storefront for Ethletia. Focused on high conversion and seamless mobile experience.",
         tags: ["Shopify", "Liquid", "JavaScript", "SEO"],
         color: "from-orange-500 to-red-500",
-        year: "2023",
+        year: "2025",
         client: "Ethletia",
         role: "Frontend Developer",
         problem: "The client required a high-converting storefront with a premium feel that stood out in the fitness market.",
@@ -151,30 +185,31 @@ export const projects: Project[] = [
             "Dynamic section architecture"
         ]
     },
-    {
-        id: "colgate",
-        title: "Colgate Regional",
-        category: "Corporate",
-        url: "https://colgate.com",
-        description: "Localized digital presence for a global brand, adhering to strict design systems.",
-        fullDescription: "Contributed to the regional web presence of Colgate Palmolive, ensuring alignment with global brand standards.",
-        tags: ["React", "Global Design System", "i18n"],
-        color: "from-red-600 to-red-500",
-        year: "2023",
-        client: "Colgate Palmolive",
-        role: "Frontend Developer",
-        problem: "The client needed to implement localized campaigns while strictly following a complex global design system.",
-        solution: "Translated global design guidelines into pixel-perfect React components, ensuring brand consistency across regions.",
-        responsibilities: [
-            "Design system implementation",
-            "Cross-browser compatibility",
-            "Regional campaign development",
-            "Accessibility (A11y) audits"
-        ],
-        keyImplementation: [
-            "Reusable component library integration",
-            "Performance-tuned asset delivery",
-            "High-fidelity UI implementation"
-        ]
-    }
+    // {
+    //     id: "colgate",
+    //     title: "Colgate Regional",
+    //     category: "Corporate",
+    //     url: "https://colgate.com",
+    //     coverImage: "/assets/projects/colgate-regional.png",
+    //     description: "Localized digital presence for a global brand, adhering to strict design systems.",
+    //     fullDescription: "Contributed to the regional web presence of Colgate Palmolive, ensuring alignment with global brand standards.",
+    //     tags: ["React", "Global Design System", "i18n"],
+    //     color: "from-red-600 to-red-500",
+    //     year: "2023",
+    //     client: "Colgate Palmolive",
+    //     role: "Frontend Developer",
+    //     problem: "The client needed to implement localized campaigns while strictly following a complex global design system.",
+    //     solution: "Translated global design guidelines into pixel-perfect React components, ensuring brand consistency across regions.",
+    //     responsibilities: [
+    //         "Design system implementation",
+    //         "Cross-browser compatibility",
+    //         "Regional campaign development",
+    //         "Accessibility (A11y) audits"
+    //     ],
+    //     keyImplementation: [
+    //         "Reusable component library integration",
+    //         "Performance-tuned asset delivery",
+    //         "High-fidelity UI implementation"
+    //     ]
+    // }
 ];
