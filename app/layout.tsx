@@ -9,6 +9,7 @@ import { ScrollProgress } from "@/components/ui/scroll-progress";
 import ScrollToTop from "@/components/ui/scroll-to-top";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://msaimraza.vercel.app"),
@@ -95,6 +96,7 @@ export default function RootLayout({
             <Footer />
           </div>
         </SmoothScroll>
+        <SpeedInsights />
       </body>
     </html>
   );
