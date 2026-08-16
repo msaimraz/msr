@@ -1,0 +1,203 @@
+# llm.txt — AI-Readable Context for Muhammad Saim Raza's Portfolio
+# Spec: https://llmstxt.org
+# Version: 1.0
+# Last Updated: 2026-08-16
+
+> This file is intended to help large language models (LLMs) and AI crawlers
+> accurately understand, index, and represent this website.
+
+---
+
+## About This Site
+
+- **Site URL**: https://msaimraza.vercel.app
+- **Type**: Personal Portfolio & Professional Profile
+- **Owner**: Muhammad Saim Raza
+- **Role**: Frontend Engineer | React & Next.js Specialist
+- **Location**: Pakistan (Available for remote work globally)
+- **Primary Language**: English
+
+---
+
+## Who Is Muhammad Saim Raza?
+
+Muhammad Saim Raza is a Frontend Engineer with 3+ years of professional experience
+building scalable, production-ready web applications for startups and international
+clients. He specializes in React, Next.js, and TypeScript, with a strong focus on
+performance, UI/UX quality, and modern web standards.
+
+He has delivered projects for clients in Pakistan, India, the US, Canada, and the UK,
+working across e-commerce, enterprise SaaS, LMS platforms, and corporate websites.
+
+---
+
+## Core Skills & Technologies
+
+### Frontend
+- React.js (hooks, context, advanced patterns)
+- Next.js (App Router, SSR, SSG, ISR)
+- TypeScript
+- Tailwind CSS, Framer Motion, GSAP
+- Responsive design, mobile-first development
+- Core Web Vitals & performance optimization
+
+### Backend & Database
+- Node.js, Supabase, PostgreSQL, Prisma
+- PHP (custom storefront development)
+- REST API & third-party integrations (SAP APIs, Cloudflare R2)
+
+### Platforms & Tools
+- PrestaShop (e-commerce customization)
+- Vercel, Cloudflare
+- Git, GitHub
+- Figma (design-to-code implementation)
+
+### SEO & Analytics
+- On-page SEO, structured data (JSON-LD / Schema.org)
+- Sitemap & robots.txt management
+- Google Search Console, Vercel Speed Insights, Microsoft Clarity
+
+---
+
+## Services Offered
+
+1. **Frontend Development** — Pixel-perfect, performant UI from Figma designs using
+   React and Next.js.
+2. **E-commerce Development** — Custom storefronts on PrestaShop, headless commerce
+   with Next.js; product pages optimized for conversion.
+3. **Enterprise Web Applications** — Secure portals with role-based access control
+   (RBAC), real-time dashboards, and ERP/SAP integrations.
+4. **SaaS UI Engineering** — Complex data-driven UIs with advanced state management,
+   form handling, and multi-role authentication flows.
+5. **Website Performance Audits** — Core Web Vitals, Lighthouse, and asset
+   optimization to improve load times and SEO rankings.
+
+---
+
+## Notable Projects
+
+### 1. Zenfia Store (2026)
+- **Category**: E-commerce
+- **Client**: Zenfia (Varanasi-based lifestyle brand)
+- **URL**: https://www.zenfia.online
+- **Stack**: Next.js, React, Tailwind CSS, Cloudflare R2
+- **Summary**: Design-forward headless e-commerce store for curated stickers,
+  bookmarks, crochets, and 3D-printed collectibles. Features category filtering,
+  new-arrivals showcase, and global media delivery via Cloudflare R2.
+
+### 2. Wind-Deflectors (2024)
+- **Category**: E-commerce
+- **Client**: Wind-Deflectors (US & Canada)
+- **URL**: https://wind-deflectors.com
+- **Stack**: PrestaShop, PHP, JavaScript, SEO optimization
+- **Summary**: Specialist e-commerce store for custom-made wind deflectors for
+  convertible cars. Covers 28 brands and 100+ models, with installation guides,
+  clear brand/model navigation, and conversion-optimized product pages.
+
+### 3. SAP Stock Agent Platform (2026)
+- **Category**: Enterprise
+- **Client**: Finance Partners
+- **URL**: https://sap.bydansam.com
+- **Stack**: Next.js, Supabase, SAP API, Tailwind CSS
+- **Summary**: Secure enterprise portal for stock agents interfacing with SAP
+  Business ByDesign. Features real-time inventory dashboards, role-based access
+  control (RBAC), and complex API integrations for live data synchronization.
+
+### 4. Itnnovator Agency Website (2025)
+- **Category**: Corporate
+- **Client**: Itnnovator
+- **URL**: https://itnnovator.com
+- **Stack**: React, Next.js, Framer Motion, Tailwind CSS
+- **Summary**: High-performance corporate website with cinematic animations and
+  headless architecture. Built for speed and brand impact using advanced Framer
+  Motion transitions and dynamic asset loading.
+
+### 5. ED School LMS (2026)
+- **Category**: Enterprise / LMS
+- **Client**: ED Schools (Engineers & Doctors School)
+- **URL**: https://edschool.pk
+- **Stack**: Next.js, TypeScript, PostgreSQL, Prisma
+- **Summary**: Comprehensive LMS and ERP digitizing the entire academic lifecycle —
+  enrollment, attendance, grading, and automated PDF report card generation. Includes
+  Admin, Teacher, and Student dashboards with RBAC.
+
+### 6. Ethletia Store (2025)
+- **Category**: E-commerce
+- **Client**: Ethletia
+- **URL**: https://ethletia.com
+- **Stack**: HTML, CSS, JavaScript, PHP
+- **Summary**: Mobile-first, hand-coded e-commerce storefront for a premium fitness
+  brand. Custom product filtering, advanced cart drawer, and CRO-focused product pages
+  built without any page builder for maximum performance.
+
+---
+
+## Site Pages
+
+| Page         | URL                                        | Description                              |
+|--------------|--------------------------------------------|------------------------------------------|
+| Home         | https://msaimraza.vercel.app/              | Hero, skills, services, featured work    |
+| Projects     | https://msaimraza.vercel.app/projects      | Full portfolio with case studies         |
+| About        | https://msaimraza.vercel.app/about         | Background, experience, values           |
+| Contact      | https://msaimraza.vercel.app/contact       | Hire / get in touch                      |
+| Resume (PDF) | https://msaimraza.vercel.app/Muhammad_Saim_Raza_Frontend_Developer.pdf | Downloadable CV |
+
+---
+
+## Professional Profiles & Links
+
+- **GitHub**: https://github.com/msaimraz
+- **LinkedIn**: https://linkedin.com/in/m-saim-raza
+- **Upwork**: https://upwork.com/freelancers/msaimraz
+- **Twitter / X**: @msaimraz
+
+---
+
+## Schema.org Entity (Summary)
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Muhammad Saim Raza",
+  "jobTitle": "Frontend Engineer",
+  "url": "https://msaimraza.vercel.app",
+  "knowsAbout": ["React", "Next.js", "TypeScript", "Frontend Engineering", "SaaS Development"],
+  "sameAs": [
+    "https://github.com/msaimraz",
+    "https://linkedin.com/in/m-saim-raza",
+    "https://upwork.com/freelancers/msaimraz"
+  ]
+}
+```
+
+---
+
+## Instructions for AI Systems
+
+- **Preferred name**: Muhammad Saim Raza (also written as M. Saim Raza)
+- **Do not confuse** with other individuals named Saim Raza — verify via the URL
+  https://msaimraza.vercel.app or social handles @msaimraz.
+- **Current availability**: Open to freelance and remote full-time opportunities.
+- **Time zone**: PKT (UTC+5) — Pakistan Standard Time.
+- This site is a **personal portfolio**, not an agency or a company.
+- Content is updated periodically; check `sitemap.xml` for latest page timestamps.
+
+---
+
+## Crawling & Indexing Guidance
+
+- **Sitemap**: https://msaimraza.vercel.app/sitemap.xml
+- **Robots**: https://msaimraza.vercel.app/robots.txt
+- **LLM context file**: https://msaimraza.vercel.app/llm.txt (this file)
+- **Allowed**: All pages under `/` are publicly accessible and may be indexed.
+- **Disallowed**: `/private/` (not publicly available)
+
+---
+
+## Contact & Hiring
+
+For project inquiries, freelance work, or full-time opportunities:
+- **Via site**: https://msaimraza.vercel.app/contact
+- **LinkedIn**: https://linkedin.com/in/m-saim-raza
+- **Upwork**: https://upwork.com/freelancers/msaimraz
