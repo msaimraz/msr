@@ -36,7 +36,7 @@ const sitemap = [
 const socials = [
     { name: "GitHub", href: "https://github.com/msaimraz", icon: <Github size={18} /> },
     { name: "LinkedIn", href: "https://linkedin.com/in/m-saim-raza", icon: <Linkedin size={18} /> },
-    { name: "Email", href: "mailto:msraza.02@gmail.com", icon: <Mail size={18} /> },
+    { name: "Email", href: "mailto:mrmsaimraza@gmail.com", icon: <Mail size={18} /> },
     { name: "Upwork", href: "https://upwork.com/freelancers/msaimraz", icon: <span className="text-sm font-bold leading-none">Up</span> },
 ];
 
@@ -102,8 +102,8 @@ export default function Footer() {
                     {/* Get in touch */}
                     <div className="flex flex-col gap-5">
                         <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">Get in touch</h3>
-                        <a href="mailto:msraza.02@gmail.com" className="w-max text-base text-white/80 transition-colors hover:text-white">
-                            msraza.02@gmail.com
+                        <a href="mailto:mrmsaimraza@gmail.com" className="w-max text-base text-white/80 transition-colors hover:text-white">
+                            mrmsaimraza@gmail.com
                         </a>
                         <span className="inline-flex items-center gap-2 text-sm text-neutral-400">
                             <span className="relative flex h-2 w-2">

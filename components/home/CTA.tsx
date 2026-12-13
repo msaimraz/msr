@@ -53,7 +53,7 @@ export default function CTA() {
                                 </Link>
                             </Magnetic>
                             <Magnetic>
-                                <a href="mailto:msraza.02@gmail.com">
+                                <a href="mailto:mrmsaimraza@gmail.com">
                                     <Button
                                         as="div"
                                         variant="secondary"

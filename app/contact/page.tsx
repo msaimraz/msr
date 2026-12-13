@@ -10,7 +10,7 @@ import { Clock } from "@/components/layout/Footer";
 import { cn } from "@/lib/utils";
 import FAQ from "@/components/contact/FAQ";
 
-const EMAIL = "msraza.02@gmail.com";
+const EMAIL = "mrmsaimraza@gmail.com";
 const projectTypes = ["Web App", "Website", "SaaS Dashboard", "E-commerce", "Other"];
 const timelines = ["ASAP", "1 month", "2–3 months", "Flexible"];
 

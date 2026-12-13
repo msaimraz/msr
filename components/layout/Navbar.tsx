@@ -19,7 +19,7 @@ const navLinks = [
 const socials = [
     { href: "https://github.com/msaimraz", icon: <Github size={18} />, label: "GitHub" },
     { href: "https://linkedin.com/in/m-saim-raza", icon: <Linkedin size={18} />, label: "LinkedIn" },
-    { href: "mailto:msraza.02@gmail.com", icon: <Mail size={18} />, label: "Email" },
+    { href: "mailto:mrmsaimraza@gmail.com", icon: <Mail size={18} />, label: "Email" },
 ];
 
 export default function Navbar() {
@@ -167,8 +167,8 @@ export default function Navbar() {
                             transition={{ delay: 0.45 }}
                             className="mt-12 flex flex-col gap-6"
                         >
-                            <a href="mailto:msraza.02@gmail.com" className="text-lg text-white/70 transition-colors hover:text-white">
-                                msraza.02@gmail.com
+                            <a href="mailto:mrmsaimraza@gmail.com" className="text-lg text-white/70 transition-colors hover:text-white">
+                                mrmsaimraza@gmail.com
                             </a>
                             <div className="flex gap-3">
                                 {socials.map((s) => (

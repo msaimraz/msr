@@ -74,7 +74,7 @@ export default function FAQ() {
 
                 <p className="mt-10 text-neutral-500">
                     Still have a question?{" "}
-                    <a href="mailto:msraza.02@gmail.com" className="text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white">
+                    <a href="mailto:mrmsaimraza@gmail.com" className="text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white">
                         Email me directly
                     </a>
                     .
