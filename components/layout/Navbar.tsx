@@ -8,6 +8,7 @@ import { Menu, X, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import { useState, useRef } from "react";
 import Magnetic from "@/components/ui/magnetic";
 import Logo from "@/components/ui/logo";
+import { ANNOUNCEMENT_HEIGHT } from "@/components/layout/AnnouncementBar";
 
 const navLinks = [
     { name: "Home", href: "/" },
@@ -47,6 +48,7 @@ export default function Navbar() {
             initial={{ y: 0 }}
             animate={{ y: hidden ? "-130%" : "0%" }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            style={{ top: ANNOUNCEMENT_HEIGHT }}
             className={cn(
                 "fixed inset-x-0 top-9 z-50 transition-all duration-500",
                 scrolled ? "border-b border-white/5 bg-black/50 py-3 backdrop-blur-xl" : "py-6"

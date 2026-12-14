@@ -143,14 +143,14 @@ export default function Skills() {
                     className="mx-auto mb-16 max-w-2xl text-center"
                 >
                     <span className="text-sm font-semibold uppercase tracking-[0.2em] text-aurora">
-                        Full-Stack Toolkit
+                        Technical Toolkit
                     </span>
                     <h2 className="mt-4 font-display text-4xl font-bold tracking-tight text-white md:text-5xl">
-                        The stack powering production apps
+                        The technologies behind the interfaces
                     </h2>
                     <p className="mt-4 text-lg leading-relaxed text-neutral-400">
-                        Everything I use to ship products end to end — from database schema
-                        and APIs to the last pixel of the interface.
+                        Primary frontend technologies alongside the backend, database, and
+                        deployment tools I work with across web projects.
                     </p>
                 </motion.div>
 

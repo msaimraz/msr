@@ -43,6 +43,7 @@ function ChipGroup({ label, name, options, value, onChange }: {
                     <button
                         key={opt}
                         type="button"
+                        aria-pressed={value === opt}
                         onClick={() => onChange(value === opt ? "" : opt)}
                         className={cn(
                             "rounded-full border px-4 py-2 text-sm transition-colors",
@@ -230,7 +231,7 @@ export default function ContactPage() {
                                         <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full border border-green-500/30 bg-green-500/15 text-green-400">
                                             <Check size={36} />
                                         </div>
-                                        <h3 className="mb-2 font-display text-3xl font-bold text-white">Message sent!</h3>
+                                        <h2 className="mb-2 font-display text-3xl font-bold text-white">Message sent!</h2>
                                         <p className="text-neutral-400">Thanks for reaching out — I&apos;ll reply within 24 hours.</p>
                                         <Button variant="outline" className="mt-8 rounded-full" onClick={() => { setErrorMessage(null); setIsSubmitted(false); }}>
                                             Send another

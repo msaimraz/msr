@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, ArrowUpRight } from "lucide-react";
 
@@ -27,76 +28,52 @@ const accents: Accent[] = [
 
 const services: Service[] = [
     {
-        title: "Full-Stack Web Apps",
-        kicker: "Architecture → Deployment",
-        desc: "I take products from a blank repo to a deployed app — owning the architecture, data layer, APIs, and interface so everything ships as one coherent system instead of stitched-together parts.",
+        title: "Frontend Development",
+        kicker: "React.js · Next.js · TypeScript",
+        desc: "Building responsive and maintainable interfaces using React.js, Next.js and TypeScript.",
         deliverables: [
-            "Architecture & data modeling",
-            "Authentication & role-based access",
-            "REST APIs & third-party integrations",
-            "CI/CD & production deployment",
+            "Reusable UI component architecture",
+            "Responsive & accessible layouts",
+            "Clean TypeScript interfaces",
+            "Cross-browser compatibility",
         ],
-        tags: ["Next.js", "Node.js", "PostgreSQL", "Prisma", "Vercel"],
+        tags: ["React.js", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"],
     },
     {
-        title: "Frontend Engineering",
-        kicker: "Figma → Production",
-        desc: "Translating design systems into pixel-perfect, accessible interfaces — with motion and micro-interactions that make a product feel considered rather than assembled.",
+        title: "Figma to Code",
+        kicker: "Design → Production",
+        desc: "Translating design files into accurate, responsive and functional web experiences.",
         deliverables: [
-            "Design-system components",
-            "Responsive & accessible UI",
-            "Motion & micro-interactions",
-            "Cross-browser QA",
+            "Pixel-accurate layout implementation",
+            "Design-system fidelity",
+            "Fluid mobile-to-desktop breakpoints",
+            "Interactive states & micro-interactions",
         ],
-        tags: ["React", "TypeScript", "Tailwind", "Framer Motion"],
+        tags: ["Figma", "HTML5", "CSS3", "Tailwind CSS", "Framer Motion"],
     },
     {
-        title: "Backend & APIs",
-        kicker: "Logic & Integrations",
-        desc: "The systems behind the interface — API design, authentication, and the business logic that connects a product to the services and ERPs it depends on, like SAP Business ByDesign.",
+        title: "Web Applications & Dashboards",
+        kicker: "Apps · Admin Panels · Forms",
+        desc: "Developing interactive applications, admin panels, dynamic forms and dashboard interfaces.",
         deliverables: [
-            "RESTful API design",
-            "Auth & session handling",
-            "Business logic & validation",
-            "ERP / third-party integrations",
+            "Admin panels & data tables",
+            "Dynamic multi-step forms",
+            "Role-based dashboard views",
+            "Predictable client state flows",
         ],
-        tags: ["Node.js", "Express", "PHP", "REST"],
+        tags: ["Web Apps", "Dashboards", "RBAC UI", "Forms"],
     },
     {
-        title: "Database Design",
-        kicker: "Modeling & Optimization",
-        desc: "Relational data modeled to scale — schemas, migrations, and queries tuned for performance, with type-safe access so the data layer stays trustworthy as the product grows.",
+        title: "API Integration & Optimization",
+        kicker: "REST APIs · Usability · SEO",
+        desc: "Connecting frontend applications with REST APIs and improving usability, responsiveness and technical SEO.",
         deliverables: [
-            "Schema design & migrations",
-            "Query optimization",
-            "Type-safe data access",
-            "Backups & integrity",
-        ],
-        tags: ["PostgreSQL", "MySQL", "Prisma", "Supabase"],
-    },
-    {
-        title: "SaaS Dashboards",
-        kicker: "Data & Realtime",
-        desc: "Data-dense product surfaces that stay legible — real-time updates, role-based views, and the kind of state management that keeps complex dashboards fast and predictable.",
-        deliverables: [
-            "Data visualization",
-            "Real-time updates",
-            "Role-based access control",
-            "Complex state management",
-        ],
-        tags: ["Charts", "RBAC", "Realtime", "Zustand"],
-    },
-    {
-        title: "Performance & SEO",
-        kicker: "Speed & Visibility",
-        desc: "Fast and discoverable by default — Core Web Vitals, the right rendering strategy per page, and the technical SEO foundations that get a product found and keep it quick.",
-        deliverables: [
+            "REST API integration & error handling",
+            "Usability & responsiveness improvements",
             "Core Web Vitals tuning",
-            "Rendering strategy (SSR / ISR)",
-            "Caching & asset optimization",
-            "Technical SEO",
+            "Technical SEO foundations",
         ],
-        tags: ["Web Vitals", "SSR/ISR", "SEO", "Lighthouse"],
+        tags: ["REST APIs", "Performance", "Web Vitals", "Technical SEO"],
     },
 ];
 
@@ -198,8 +175,8 @@ export default function Services() {
                         </h2>
                     </div>
                     <p className="max-w-sm text-lg leading-relaxed text-neutral-400">
-                        Full-stack, end to end — from database and API to a polished,
-                        high-performance interface. Expand a service to see the detail.
+                        Responsive interfaces, Figma-to-code builds, dashboards, and
+                        API-connected web apps. Expand a service to see the detail.
                     </p>
                 </motion.div>
 
@@ -221,7 +198,7 @@ export default function Services() {
                 </motion.div>
 
                 <div className="mt-14">
-                    <a
+                    <Link
                         href="/contact"
                         className="group inline-flex items-center gap-2 text-lg font-medium text-white"
                     >
@@ -229,7 +206,7 @@ export default function Services() {
                             Have a project in mind?
                         </span>
                         <ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </a>
+                    </Link>
                 </div>
             </div>
         </section>

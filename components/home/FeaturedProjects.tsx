@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { projects } from "@/lib/data";
@@ -36,15 +37,16 @@ export default function FeaturedProjects() {
                 >
                     <div className="max-w-2xl">
                         <span className="text-sm font-semibold uppercase tracking-[0.2em] text-aurora">
-                            Selected Work
+                            Portfolio
                         </span>
                         <h2 className="mt-4 font-display text-4xl font-bold tracking-tight text-white md:text-6xl">
-                            Recent Work
+                            Selected Work
                         </h2>
                     </div>
-                    <p className="max-w-sm text-lg leading-relaxed text-neutral-400">
-                        Production builds for enterprises and startups — open any project
-                        for the full case study.
+                    <p className="max-w-md text-lg leading-relaxed text-neutral-400">
+                        A selection of web applications and digital experiences I&apos;ve
+                        contributed to, focusing on thoughtful UI implementation,
+                        functionality and responsive design.
                     </p>
                 </motion.div>
 
@@ -60,7 +62,7 @@ export default function FeaturedProjects() {
                                 exit={{ opacity: 0, y: -16 }}
                                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                             >
-                                <div className="mb-5 flex items-center gap-4">
+                                <div className="mb-5 flex flex-wrap items-center gap-3">
                                     <span className="font-mono text-sm text-white/40">
                                         {String(active + 1).padStart(2, "0")}
                                         <span className="text-white/20"> / {String(recent.length).padStart(2, "0")}</span>
@@ -68,6 +70,12 @@ export default function FeaturedProjects() {
                                     <span className={`bg-gradient-to-r bg-clip-text text-xs font-bold uppercase tracking-[0.2em] text-transparent ${project.color}`}>
                                         {project.category}
                                     </span>
+                                    {project.status === "In Progress" && (
+                                        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-300">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                                            In Progress
+                                        </span>
+                                    )}
                                 </div>
 
                                 <h3 className="mb-5 font-display text-3xl font-bold leading-tight tracking-tight text-white md:text-5xl">
@@ -109,17 +117,33 @@ export default function FeaturedProjects() {
                     {/* Hero image (crossfade) */}
                     <div className="relative order-1 aspect-[16/10] overflow-hidden rounded-3xl border border-white/10 bg-neutral-900 shadow-2xl shadow-black/40 lg:order-2">
                         {recent.map((p, i) => (
-                            <motion.img
+                            <motion.div
                                 key={p.id}
-                                src={p.coverImage || shot(p.url)}
-                                alt={p.title}
-                                loading="lazy"
                                 aria-hidden={active !== i}
                                 initial={false}
                                 animate={{ opacity: active === i ? 1 : 0, scale: active === i ? 1 : 1.04 }}
                                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                                className="absolute inset-0 h-full w-full object-cover object-top"
-                            />
+                                className="absolute inset-0"
+                            >
+                                {p.coverImage ? (
+                                    <Image
+                                        src={p.coverImage}
+                                        alt={p.title}
+                                        fill
+                                        sizes="(min-width: 1280px) 680px, (min-width: 1024px) 55vw, 92vw"
+                                        loading="lazy"
+                                        className="object-cover object-top"
+                                    />
+                                ) : (
+                                    /* eslint-disable-next-line @next/next/no-img-element */
+                                    <img
+                                        src={shot(p.url)}
+                                        alt={p.title}
+                                        loading="lazy"
+                                        className="h-full w-full object-cover object-top"
+                                    />
+                                )}
+                            </motion.div>
                         ))}
                         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
                     </div>
@@ -138,13 +162,24 @@ export default function FeaturedProjects() {
                                 className="group text-left"
                             >
                                 <div className={`relative aspect-video overflow-hidden rounded-xl border transition-colors duration-300 ${isActive ? "border-white/40" : "border-white/10 hover:border-white/25"}`}>
-                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img
-                                        src={p.coverImage || shot(p.url)}
-                                        alt=""
-                                        loading="lazy"
-                                        className="h-full w-full object-cover object-top"
-                                    />
+                                    {p.coverImage ? (
+                                        <Image
+                                            src={p.coverImage}
+                                            alt=""
+                                            fill
+                                            sizes="(min-width: 1280px) 280px, (min-width: 640px) 22vw, 45vw"
+                                            loading="lazy"
+                                            className="object-cover object-top"
+                                        />
+                                    ) : (
+                                        /* eslint-disable-next-line @next/next/no-img-element */
+                                        <img
+                                            src={shot(p.url)}
+                                            alt=""
+                                            loading="lazy"
+                                            className="h-full w-full object-cover object-top"
+                                        />
+                                    )}
                                     <div className={`absolute inset-0 bg-black/50 transition-opacity duration-300 ${isActive ? "opacity-0" : "opacity-60 group-hover:opacity-30"}`} />
                                 </div>
 
@@ -177,7 +212,7 @@ export default function FeaturedProjects() {
                 <div className="mt-16 flex justify-center">
                     <Link href="/projects">
                         <Button variant="ghost" size="lg" className="rounded-full border border-white/10 px-8 py-6 text-lg text-white hover:bg-white/5">
-                            View All Projects <ArrowUpRight className="ml-2 h-5 w-5" />
+                            Explore All Projects <ArrowUpRight className="ml-2 h-5 w-5" />
                         </Button>
                     </Link>
                 </div>

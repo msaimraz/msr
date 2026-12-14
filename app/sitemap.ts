@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const lastModified = new Date()
 
     const projectEntries: MetadataRoute.Sitemap = projects.map((project) => ({
-        url: `${baseUrl}/projects/${project.id}`,
+        url: `${baseUrl}/projects/${project.id}/`,
         lastModified,
         changeFrequency: 'monthly',
         priority: 0.7,
@@ -19,25 +19,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     return [
         {
-            url: baseUrl,
+            url: `${baseUrl}/`,
             lastModified,
             changeFrequency: 'weekly',
             priority: 1,
         },
         {
-            url: `${baseUrl}/projects`,
+            url: `${baseUrl}/projects/`,
             lastModified,
             changeFrequency: 'weekly',
             priority: 0.9,
         },
         {
-            url: `${baseUrl}/about`,
+            url: `${baseUrl}/about/`,
             lastModified,
             changeFrequency: 'monthly',
             priority: 0.8,
         },
         {
-            url: `${baseUrl}/contact`,
+            url: `${baseUrl}/contact/`,
             lastModified,
             changeFrequency: 'monthly',
             priority: 0.7,

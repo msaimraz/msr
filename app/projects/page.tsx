@@ -35,8 +35,9 @@ export default function ProjectsPage() {
                             Selected Works
                         </h1>
                         <p className="mt-5 text-lg leading-relaxed text-neutral-400 md:text-xl">
-                            A curated showcase of production applications — built for startups,
-                            agencies, and enterprises around the world.
+                            A curated showcase of completed web applications and active client
+                            builds — spanning e-commerce storefronts, dashboards, and corporate
+                            experiences.
                         </p>
                     </div>
 

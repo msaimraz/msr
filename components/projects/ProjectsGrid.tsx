@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "@/lib/data";
@@ -35,13 +36,24 @@ function ShowcaseRow({ project, index }: { project: Project; index: number }) {
                         style={enabled ? { rotateX, rotateY, transformStyle: "preserve-3d" } : undefined}
                         className="group relative aspect-[16/11] overflow-hidden rounded-3xl border border-white/10 bg-neutral-900 shadow-2xl shadow-black/40"
                     >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                            src={project.coverImage || shot(project.url)}
-                            alt={project.title}
-                            loading="lazy"
-                            className="h-full w-full scale-100 object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                        />
+                        {project.coverImage ? (
+                            <Image
+                                src={project.coverImage}
+                                alt={project.title}
+                                fill
+                                sizes="(min-width: 1024px) 46vw, 92vw"
+                                priority={index === 0}
+                                className="scale-100 object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                            />
+                        ) : (
+                            /* eslint-disable-next-line @next/next/no-img-element */
+                            <img
+                                src={shot(project.url)}
+                                alt={project.title}
+                                loading={index === 0 ? "eager" : "lazy"}
+                                className="h-full w-full scale-100 object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                            />
+                        )}
                         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                         {/* accent glow on hover */}
                         <div className={cn("pointer-events-none absolute -inset-px rounded-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-gradient-to-br", project.color)} style={{ mixBlendMode: "overlay" }} />
@@ -54,17 +66,33 @@ function ShowcaseRow({ project, index }: { project: Project; index: number }) {
 
             {/* Content */}
             <div className={cn("order-2", even ? "lg:order-2" : "lg:order-1")}>
-                <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
                     <span className={cn("bg-gradient-to-r bg-clip-text font-bold uppercase tracking-[0.2em] text-transparent", project.color)}>
                         {project.category}
+                    </span>
+                    <span
+                        className={cn(
+                            "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium",
+                            project.status === "In Progress"
+                                ? "border-amber-400/30 bg-amber-400/10 text-amber-300"
+                                : "border-emerald-400/25 bg-emerald-400/10 text-emerald-300"
+                        )}
+                    >
+                        <span
+                            className={cn(
+                                "h-1.5 w-1.5 rounded-full",
+                                project.status === "In Progress" ? "bg-amber-400" : "bg-emerald-400"
+                            )}
+                        />
+                        {project.status}
                     </span>
                     {project.year && <span className="text-neutral-600">·</span>}
                     {project.year && <span className="text-neutral-500">{project.year}</span>}
                 </div>
 
-                <h3 className="font-display text-3xl font-bold leading-tight tracking-tight text-white lg:text-4xl">
+                <h2 className="font-display text-3xl font-bold leading-tight tracking-tight text-white lg:text-4xl">
                     {project.title}
-                </h3>
+                </h2>
 
                 {(project.client || project.role) && (
                     <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-xs text-neutral-500">

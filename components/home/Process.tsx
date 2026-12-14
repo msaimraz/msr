@@ -42,7 +42,7 @@ const steps: Step[] = [
     {
         title: "Build & Iterate",
         desc: "I build in tight loops with frequent previews, so you see working features early and often — no big-bang surprises.",
-        points: ["Full-stack development", "Weekly previews", "Continuous feedback"],
+        points: ["Responsive UI & components", "API integration", "Continuous feedback"],
         icon: <Blocks />,
     },
     {

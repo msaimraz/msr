@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 const faqs = [
     {
         question: "What services do you offer?",
-        answer: "Full-stack development with Next.js, React, and Node.js — custom web applications, e-commerce, SaaS dashboards, corporate sites, and performance optimization, owned end to end.",
+        answer: "Frontend UI development with React.js, Next.js, JavaScript, and TypeScript — responsive web applications, Figma-to-code implementation, admin dashboards, e-commerce storefronts, and REST API integration.",
     },
     {
         question: "What is your typical project timeline?",
@@ -73,7 +73,7 @@ export default function FAQ() {
                 </div>
 
                 <p className="mt-10 text-neutral-500">
-                    Still have a question?{" "}
+                    Still have a question?
                     <a href="mailto:mrmsaimraza@gmail.com" className="text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white">
                         Email me directly
                     </a>

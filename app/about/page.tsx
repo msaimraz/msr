@@ -22,30 +22,31 @@ const cardVariants: Variants = {
     }),
 };
 
-const stack = ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "Tailwind"];
+const primaryStack = ["React.js", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML5 / CSS3"];
+const secondaryStack = ["REST APIs", "Figma", "Framer Motion", "Git & GitHub", "Node.js", "PostgreSQL"];
 
 const values = [
-    { icon: Zap, title: "Fast is a feature", desc: "Performance and accessibility aren't polish — they're part of the architecture from day one." },
-    { icon: Sparkles, title: "Details are the design", desc: "Every margin, color, and motion curve is deliberate. The small things are the work." },
-    { icon: Users, title: "Own it end to end", desc: "From data model to deploy, I take features all the way — no throwing work over the wall." },
+    { icon: Sparkles, title: "Figma to code", desc: "Translating design files into accurate, responsive interfaces with consistent spacing, typography, and layout hierarchy." },
+    { icon: Zap, title: "Maintainable components", desc: "Structuring React and TypeScript UI into modular, reusable components that stay readable and easy to extend." },
+    { icon: Users, title: "Usability & API integration", desc: "Connecting frontend views to REST APIs with reliable states, responsive behavior across viewports, and technical SEO awareness." },
 ];
 
 const experience = [
-    { period: "Nov 2022 — Present", role: "Frontend Developer", org: "Interactive Media", desc: "Shipped 10+ projects for international brands like Colgate, Smart Dental, and SharkSpeed." },
-    { period: "2023 — Present", role: "Freelance Developer", org: "Upwork", desc: "Turning complex ideas into polished, interactive web solutions for global clients." },
+    { period: "Nov 2022 — Present", role: "Frontend Developer", org: "Interactive Media", desc: "Contributing to 10+ production web applications for international client projects — including Colgate Palmolive, Smart Dental, and SharkSpeed — covering Figma-to-code UI, responsive layouts, and REST API integration." },
+    { period: "2023 — Present", role: "Freelance Frontend Developer", org: "Upwork", desc: "Building responsive React.js and Next.js interfaces, custom websites, and dashboard applications for international clients." },
 ];
 
 const education = [
-    { period: "2022 — Present", role: "BS Software Engineering", org: "Virtual University of Pakistan", desc: "Algorithms, software architecture, and human–computer interaction." },
-    { period: "2022", role: "Web & App Development — MERN", org: "Saylani Mass IT Training", desc: "Intensive training across MongoDB, Express, React, and Node.js." },
-    { period: "2021", role: "Frontend Web Development", org: "ConsulNet Corporation", desc: "Foundations in HTML5, CSS3, JavaScript, and responsive design." },
+    { period: "2022 — Present", role: "BS Software Engineering", org: "Virtual University of Pakistan", desc: "Undergraduate studies covering software engineering principles, algorithms, data structures, and web application development." },
+    { period: "2022", role: "Web & App Development — MERN", org: "Saylani Mass IT Training", desc: "Practical training across React, Node.js, Express, and MongoDB." },
+    { period: "2021", role: "Frontend Web Development", org: "ConsulNet Corporation", desc: "Foundations in HTML5, CSS3, JavaScript, and responsive web design." },
 ];
 
 const interests = [
-    { icon: Sparkles, title: "Motion & detail", desc: "I geek out over animation timing, easing curves, and micro-interactions." },
-    { icon: Compass, title: "The web platform", desc: "Tracking where React, Next.js, and the browser are heading — and adopting it early." },
-    { icon: Cpu, title: "AI-assisted dev", desc: "Shipping faster by weaving modern AI tooling into my everyday workflow." },
-    { icon: Eye, title: "Design taste", desc: "Studying great products to keep sharpening my eye for what feels right." },
+    { icon: Sparkles, title: "UI craft & motion", desc: "Paying close attention to spacing, visual hierarchy, and thoughtful micro-interactions." },
+    { icon: Compass, title: "React & Next.js", desc: "Keeping up with modern React patterns, App Router workflows, and frontend architecture." },
+    { icon: Eye, title: "Responsive usability", desc: "Making sure layouts feel natural and accessible across desktop, tablet, and mobile screens." },
+    { icon: Cpu, title: "Software foundations", desc: "Strengthening core computer science and engineering fundamentals alongside my BS degree." },
 ];
 
 interface Accent {
@@ -128,12 +129,12 @@ function CodeCard() {
                 </div>
                 <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed md:text-sm">
                     <code className="text-neutral-300">
-                        <CodeLine n={1}><span className={c}>{"// full-stack, end to end"}</span></CodeLine>
-                        <CodeLine n={2}><span className={k}>const</span> <span className={v}>saim</span><span className={d}>:</span> <span className={t}>Engineer</span> <span className={d}>=</span> <span className={d}>{"{"}</span></CodeLine>
-                        <CodeLine n={3}>{"  "}<span className={p}>role</span><span className={d}>:</span> <span className={s}>&quot;Full-stack Engineer&quot;</span><span className={d}>,</span></CodeLine>
+                        <CodeLine n={1}><span className={c}>{"// frontend UI, React.js & Next.js"}</span></CodeLine>
+                        <CodeLine n={2}><span className={k}>const</span> <span className={v}>saim</span><span className={d}>:</span> <span className={t}>FrontendDeveloper</span> <span className={d}>=</span> <span className={d}>{"{"}</span></CodeLine>
+                        <CodeLine n={3}>{"  "}<span className={p}>role</span><span className={d}>:</span> <span className={s}>&quot;Frontend Developer&quot;</span><span className={d}>,</span></CodeLine>
                         <CodeLine n={4}>{"  "}<span className={p}>experience</span><span className={d}>:</span> <span className={s}>&quot;3+ years&quot;</span><span className={d}>,</span></CodeLine>
-                        <CodeLine n={5}>{"  "}<span className={p}>stack</span><span className={d}>:</span> <span className={d}>[</span><span className={s}>&quot;React&quot;</span><span className={d}>,</span> <span className={s}>&quot;Next.js&quot;</span><span className={d}>,</span> <span className={s}>&quot;TS&quot;</span><span className={d}>,</span> <span className={s}>&quot;Node&quot;</span><span className={d}>]</span><span className={d}>,</span></CodeLine>
-                        <CodeLine n={6}>{"  "}<span className={p}>shipsFor</span><span className={d}>:</span> <span className={s}>&quot;startups & global clients&quot;</span><span className={d}>,</span></CodeLine>
+                        <CodeLine n={5}>{"  "}<span className={p}>primary</span><span className={d}>:</span> <span className={d}>[</span><span className={s}>&quot;React.js&quot;</span><span className={d}>,</span> <span className={s}>&quot;Next.js&quot;</span><span className={d}>,</span> <span className={s}>&quot;TS&quot;</span><span className={d}>]</span><span className={d}>,</span></CodeLine>
+                        <CodeLine n={6}>{"  "}<span className={p}>focus</span><span className={d}>:</span> <span className={s}>&quot;Figma to code &amp; REST APIs&quot;</span><span className={d}>,</span></CodeLine>
                         <CodeLine n={7}>{"  "}<span className={p}>status</span><span className={d}>:</span> <span className={s}>&quot;available&quot;</span><span className={d}>,</span></CodeLine>
                         <CodeLine n={8}><span className={d}>{"}"}</span><span className={d}>;</span></CodeLine>
                     </code>
@@ -172,7 +173,8 @@ export default function AboutPage() {
                             transition={{ duration: 0.6, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
                             className="mt-4 font-display text-4xl font-bold leading-[1.06] tracking-tight text-white md:text-6xl"
                         >
-                            I build software that <span className="text-aurora">ships and scales</span>.
+                            Frontend Developer crafting
+                            <span className="text-aurora">responsive</span> web interfaces.
                         </motion.h1>
                         <motion.p
                             initial={{ opacity: 0, y: 24 }}
@@ -180,12 +182,14 @@ export default function AboutPage() {
                             transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
                             className="mt-6 max-w-xl text-lg leading-relaxed text-neutral-400"
                         >
-                            I&apos;m Saim — a full-stack engineer with 3+ years building production
-                            systems for startups and global clients like{" "}
-                            <span className="text-white">Colgate Palmolive</span>,{" "}
-                            <span className="text-white">Smart Dental (UK)</span>, and{" "}
-                            <span className="text-white">SharkSpeed (SE)</span>. I own features end to
-                            end — data model, API, and interface — and ship fast, then sharpen.
+                            I&apos;m Muhammad Saim Raza — a Frontend Developer with 3+ years of
+                            experience building production web applications with
+                            <span className="text-white">React.js</span> and
+                            <span className="text-white">Next.js</span>. Currently at
+                            <span className="text-white">Interactive Media</span>, I&apos;ve
+                            contributed to 10+ production projects for international clients,
+                            specializing in Figma-to-code implementation, reusable components,
+                            responsive UI, and REST API integration.
                         </motion.p>
                         <motion.div
                             initial={{ opacity: 0, y: 24 }}
@@ -201,13 +205,13 @@ export default function AboutPage() {
                                     </Button>
                                 </Link>
                             </Magnetic>
-                            <Magnetic>
+                            {/* <Magnetic>
                                 <a href="/Muhammad_Saim_Raza_Frontend_Developer.pdf" target="_blank" rel="noopener noreferrer">
                                     <Button as="div" variant="secondary" size="lg" className="cursor-pointer rounded-full border-white/10 bg-white/5 px-8 backdrop-blur-xl hover:bg-white/10">
                                         Résumé <ArrowUpRight className="ml-2 h-4 w-4" />
                                     </Button>
                                 </a>
-                            </Magnetic>
+                            </Magnetic> */}
                         </motion.div>
                     </div>
 
@@ -227,15 +231,21 @@ export default function AboutPage() {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, margin: "-60px" }}
-                    className="grid grid-cols-2 gap-4 lg:auto-rows-[13.5rem] lg:grid-cols-4"
+                    className="grid grid-cols-2 gap-4 lg:auto-rows-[minmax(13.5rem,auto)] lg:grid-cols-4"
                 >
                     {/* Portrait */}
                     <Card index={0} className="col-span-2 min-h-[20rem] p-0 lg:col-span-1 lg:row-span-2 lg:min-h-0">
-                        <Image src="/assets/suit.png" alt="Muhammad Saim Raza" fill className="object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+                        <Image
+                            src="/assets/suit.webp"
+                            alt="Muhammad Saim Raza"
+                            fill
+                            sizes="(min-width: 1024px) 300px, 92vw"
+                            className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                        />
                         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
                         <div className="absolute bottom-0 left-0 p-6">
                             <p className="font-display text-xl font-bold text-white">Muhammad Saim Raza</p>
-                            <p className="text-sm text-neutral-400">Full-stack Engineer</p>
+                            <p className="text-sm text-neutral-400">Frontend Developer</p>
                         </div>
                     </Card>
 
@@ -249,7 +259,7 @@ export default function AboutPage() {
                             Currently
                         </span>
                         <p className="text-xl font-medium leading-snug text-white">
-                            Freelancing &amp; architecting SaaS dashboards for international teams.
+                            Frontend Developer at Interactive Media &amp; freelance UI work for international clients.
                         </p>
                     </Card>
 
@@ -257,12 +267,12 @@ export default function AboutPage() {
                     <Card index={2} className="flex flex-col justify-center gap-3">
                         <div>
                             <p className="font-display text-4xl font-bold text-white">10<span className="text-aurora">+</span></p>
-                            <p className="text-xs uppercase tracking-wider text-neutral-500">Projects shipped</p>
+                            <p className="text-xs uppercase tracking-wider text-neutral-500">Production web apps</p>
                         </div>
                         <div className="h-px w-full bg-white/10" />
                         <div>
-                            <p className="font-display text-4xl font-bold text-white">15<span className="text-aurora">+</span></p>
-                            <p className="text-xs uppercase tracking-wider text-neutral-500">Clients worldwide</p>
+                            <p className="font-display text-4xl font-bold text-white">3<span className="text-aurora">+</span></p>
+                            <p className="text-xs uppercase tracking-wider text-neutral-500">Years experience</p>
                         </div>
                     </Card>
 
@@ -270,20 +280,32 @@ export default function AboutPage() {
                     <Card index={3} className="flex flex-col justify-between">
                         <MapPin className="h-5 w-5 text-cyan-300" />
                         <div>
-                            <p className="font-medium text-white">Pakistan · Remote</p>
+                            <p className="font-medium text-white">Karachi, Pakistan · Remote</p>
                             <p className="text-sm text-neutral-500"><Clock /></p>
                         </div>
                     </Card>
 
                     {/* Stack */}
-                    <Card index={4} className="col-span-2 flex flex-col justify-between">
-                        <p className="text-xs uppercase tracking-wider text-neutral-500">Core stack</p>
-                        <div className="flex flex-wrap gap-2">
-                            {stack.map((t) => (
-                                <span key={t} className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-neutral-300">
-                                    {t}
-                                </span>
-                            ))}
+                    <Card index={4} className="col-span-2 flex flex-col justify-between gap-4">
+                        <div className="space-y-2.5">
+                            <p className="text-xs uppercase tracking-wider text-neutral-400">Primary stack</p>
+                            <div className="flex flex-wrap gap-2">
+                                {primaryStack.map((t) => (
+                                    <span key={t} className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white">
+                                        {t}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+                        <div className="space-y-2">
+                            <p className="text-[11px] uppercase tracking-wider text-neutral-500">Secondary &amp; supporting</p>
+                            <div className="flex flex-wrap gap-1.5">
+                                {secondaryStack.map((t) => (
+                                    <span key={t} className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-neutral-400">
+                                        {t}
+                                    </span>
+                                ))}
+                            </div>
                         </div>
                     </Card>
 
@@ -308,11 +330,11 @@ export default function AboutPage() {
                 </motion.div>
             </section>
 
-            {/* Values */}
+            {/* Approach to development */}
             <section className="container mx-auto px-6 pb-28">
-                <span className="text-sm font-semibold uppercase tracking-[0.2em] text-aurora">What I value</span>
+                <span className="text-sm font-semibold uppercase tracking-[0.2em] text-aurora">Development approach</span>
                 <h2 className="mb-12 mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight text-white md:text-5xl">
-                    The principles behind the work
+                    How I build interfaces
                 </h2>
                 <div className="grid gap-6 md:grid-cols-3">
                     {values.map((v, i) => (

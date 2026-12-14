@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, Outfit } from "next/font/google";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import AnnouncementBar from "@/components/layout/AnnouncementBar";
 import Navbar from "@/components/layout/Navbar";
@@ -11,32 +12,41 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import { SpeedInsights } from "@vercel/speed-insights/next"
 
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://msaimraza.vercel.app"),
   title: {
-    default: "Muhammad Saim Raza | Frontend Engineer | React & Next.js Specialist",
+    default: "Muhammad Saim Raza | Frontend Developer | React & Next.js",
     template: "%s | Muhammad Saim Raza"
   },
-  description: "Frontend Engineer with 3+ years of experience building scalable, production-ready web applications for startups and international clients using React, Next.js, and TypeScript.",
-  keywords: ["Frontend Engineer", "React Developer", "Next.js Specialist", "TypeScript Developer", "SaaS UI Engineer", "Remote Developer"],
+  description: "Frontend Developer with 3+ years of experience building modern, responsive, and production-ready web applications using React.js, Next.js, JavaScript, and TypeScript.",
+  keywords: ["Frontend Developer", "Frontend Developer", "React.js Developer", "Next.js Developer", "TypeScript Developer", "Figma to Code", "Remote Developer"],
   authors: [{ name: "Muhammad Saim Raza" }],
   creator: "Muhammad Saim Raza",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://msaimraza.vercel.app",
-    title: "Muhammad Saim Raza | Frontend Engineer | React & Next.js Specialist",
-    description: "Building scalable, high-performance web applications for international clients.",
+    title: "Muhammad Saim Raza | Frontend Developer | React & Next.js",
+    description: "Building modern, responsive, production-ready web experiences with React.js and Next.js.",
     siteName: "Muhammad Saim Raza Portfolio"
   },
   twitter: {
     card: "summary_large_image",
     title: "Muhammad Saim Raza | Frontend Developer",
-    description: "Building production-ready web applications for international clients.",
+    description: "Building modern, responsive, production-ready web experiences with React.js and Next.js.",
     creator: "@msaimraz"
-  },
-  alternates: {
-    canonical: "/",
   },
   verification: {
     google: "x_zpNU3JGLgwKdPrGAnyaa7eXTPYxs7zjK-zcfJzddU",
@@ -59,19 +69,19 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Muhammad Saim Raza",
-    "jobTitle": "Frontend Engineer",
+    "jobTitle": "Frontend Developer",
     "url": "https://msaimraza.vercel.app",
     "sameAs": [
       "https://github.com/msaimraz",
       "https://linkedin.com/in/m-saim-raza",
       "https://upwork.com/freelancers/msaimraz"
     ],
-    "description": "Frontend Engineer specializing in React, Next.js, and TypeScript, building scalable web applications for startups and international clients.",
-    "knowsAbout": ["React", "Next.js", "TypeScript", "Frontend Engineering", "SaaS Development"]
+    "description": "Frontend Developer specializing in React.js, Next.js, JavaScript, and TypeScript, building responsive web applications for international clients.",
+    "knowsAbout": ["React.js", "Next.js", "JavaScript", "TypeScript", "Figma to Code", "REST APIs", "Responsive UI"]
   };
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={cn(inter.variable, outfit.variable)}>
       <head>
         <script
           type="application/ld+json"

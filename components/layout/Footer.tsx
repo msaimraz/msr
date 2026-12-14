@@ -63,8 +63,8 @@ export default function Footer() {
                     <div>
                         <Logo />
                         <p className="mt-5 max-w-xs text-base leading-relaxed text-neutral-400">
-                            Full-stack engineer crafting fast, scalable products for startups
-                            and teams worldwide.
+                            Frontend Developer crafting modern, responsive, and
+                            production-ready web experiences with React.js and Next.js.
                         </p>
                         <div className="mt-6 flex gap-3">
                             {socials.map((s) => (

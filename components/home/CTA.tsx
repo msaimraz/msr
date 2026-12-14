@@ -34,8 +34,12 @@ export default function CTA() {
                             Available for new projects
                         </span>
                         <h2 className="font-display text-3xl font-bold leading-[1.1] tracking-tight text-white md:text-4xl">
-                            Let&apos;s build something <span className="text-aurora">exceptional</span>.
+                            Have a project <span className="text-aurora">in mind?</span>
                         </h2>
+                        <p className="mt-4 text-base leading-relaxed text-neutral-300 md:text-lg">
+                            Whether you&apos;re planning a new website, building a web application
+                            or improving an existing interface, let&apos;s discuss how I can help.
+                        </p>
                     </div>
 
                     {/* Actions */}
@@ -47,7 +51,7 @@ export default function CTA() {
                                         as="div"
                                         className="group h-14 cursor-pointer rounded-full bg-white px-8 text-base text-black shadow-[0_0_40px_-14px_rgba(255,255,255,0.6)] transition-all duration-300 hover:bg-white/90"
                                     >
-                                        Start a project
+                                        Start a Conversation
                                         <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                                     </Button>
                                 </Link>

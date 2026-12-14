@@ -1,12 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import {
-    motion,
-    AnimatePresence,
-    useReducedMotion,
-    type Variants,
-} from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { AuroraBackground } from "@/components/ui/aurora-background";
 import Magnetic from "@/components/ui/magnetic";
@@ -14,8 +8,6 @@ import { useTilt } from "@/hooks/use-tilt";
 import { ArrowRight, Github, Linkedin } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-
-const ROLES = ["Frontend Engineer", "UI Engineer", "Product Engineer"];
 
 const container: Variants = {
     hidden: {},
@@ -32,34 +24,6 @@ const item: Variants = {
         transition: { type: "spring", stiffness: 90, damping: 16 },
     },
 };
-
-function RotatingRole() {
-    const reduceMotion = useReducedMotion();
-    const [index, setIndex] = useState(0);
-
-    useEffect(() => {
-        if (reduceMotion) return;
-        const id = setInterval(() => setIndex((i) => (i + 1) % ROLES.length), 2600);
-        return () => clearInterval(id);
-    }, [reduceMotion]);
-
-    return (
-        <span className="relative inline-grid overflow-hidden">
-            <AnimatePresence mode="popLayout" initial={false}>
-                <motion.span
-                    key={ROLES[index]}
-                    initial={{ y: "100%", opacity: 0 }}
-                    animate={{ y: "0%", opacity: 1 }}
-                    exit={{ y: "-100%", opacity: 0 }}
-                    transition={{ type: "spring", stiffness: 120, damping: 18 }}
-                    className="text-aurora col-start-1 row-start-1 whitespace-nowrap font-display font-semibold"
-                >
-                    {ROLES[index]}
-                </motion.span>
-            </AnimatePresence>
-        </span>
-    );
-}
 
 export default function Hero() {
     // 3D tilt for the portrait card (shared hook)
@@ -93,16 +57,15 @@ export default function Hero() {
                             variants={item}
                             className="mb-4 flex items-center justify-center gap-2 text-base font-medium sm:text-lg lg:justify-start"
                         >
-                            <span className="text-neutral-500">I&apos;m a</span>
-                            <RotatingRole />
+                            <span className="text-aurora font-display font-semibold">
+                                Frontend Developer
+                            </span>
                         </motion.div>
 
-                        <h1 className="mb-6 font-display text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] font-bold leading-[1.04] tracking-tight text-white">
+                        <h1 className="mb-6 font-display text-[clamp(2.25rem,1.35rem+3.2vw,3.85rem)] font-bold leading-[1.06] tracking-tight text-white">
                             <motion.span variants={item} className="block">
-                                Building <span className="text-aurora">scalable</span>
-                            </motion.span>
-                            <motion.span variants={item} className="block">
-                                web applications.
+                                I build <span className="text-aurora">modern web experiences</span>
+                                that look great and work beautifully.
                             </motion.span>
                         </h1>
 
@@ -110,9 +73,10 @@ export default function Hero() {
                             variants={item}
                             className="mx-auto mb-10 max-w-lg text-lg leading-relaxed text-neutral-300 sm:text-xl lg:mx-0"
                         >
-                            3+ years crafting responsive, production-ready interfaces for
-                            startups, agencies, and international clients with{" "}
-                            <span className="text-white">React &amp; Next.js</span>.
+                            I specialise in
+                            <span className="text-white">React and Next.js</span>, turning
+                            designs and product requirements into polished, responsive and
+                            production-ready web applications.
                         </motion.p>
 
                         <motion.div
@@ -127,7 +91,7 @@ export default function Hero() {
                                         className="group relative overflow-hidden bg-white text-black transition-all duration-300 hover:bg-white/90"
                                     >
                                         <span className="relative z-10 flex items-center">
-                                            View Projects
+                                            View My Work
                                             <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                                         </span>
                                         <motion.div
@@ -147,7 +111,7 @@ export default function Hero() {
                                         size="lg"
                                         className="border-white/10 bg-white/5 backdrop-blur-xl hover:bg-white/10"
                                     >
-                                        Let&apos;s Work Together
+                                        Let&apos;s Talk
                                     </Button>
                                 </Link>
                             </Magnetic>
@@ -157,13 +121,13 @@ export default function Hero() {
                             variants={item}
                             className="mt-12 flex items-center justify-center gap-6 text-neutral-500 lg:justify-start"
                         >
-                            <a href="https://github.com/msaimraz" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">
+                            <a href="https://github.com/msaimraz" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="transition-colors hover:text-white">
                                 <Github size={24} />
                             </a>
-                            <a href="https://linkedin.com/in/m-saim-raza" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">
+                            <a href="https://linkedin.com/in/m-saim-raza" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="transition-colors hover:text-white">
                                 <Linkedin size={24} />
                             </a>
-                            <a href="https://upwork.com/freelancers/msaimraz" target="_blank" rel="noopener noreferrer" className="text-lg font-bold transition-colors hover:text-white">
+                            <a href="https://upwork.com/freelancers/msaimraz" target="_blank" rel="noopener noreferrer" aria-label="Upwork" className="text-lg font-bold transition-colors hover:text-white">
                                 Up
                             </a>
                         </motion.div>
@@ -184,7 +148,14 @@ export default function Hero() {
                             className="relative h-[360px] w-[290px] rounded-[30px] border border-white/10 bg-neutral-900 shadow-2xl sm:h-[450px] sm:w-[350px] md:h-[550px] md:w-[450px]"
                         >
                             <div className="absolute inset-0 overflow-hidden rounded-[30px]" style={{ transform: "translateZ(20px)" }}>
-                                <Image src="/assets/office.jpg" alt="Muhammad Saim Raza" fill className="object-cover" priority />
+                                <Image
+                                    src="/assets/office.webp"
+                                    alt="Muhammad Saim Raza"
+                                    fill
+                                    sizes="(min-width: 768px) 450px, (min-width: 640px) 350px, 290px"
+                                    className="object-cover"
+                                    priority
+                                />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                             </div>
 
