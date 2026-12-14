@@ -63,6 +63,7 @@ function ChipGroup({ label, name, options, value, onChange }: {
 export default function ContactPage() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const [projectType, setProjectType] = useState("Web App");
     const [timeline, setTimeline] = useState("");
     const [copied, setCopied] = useState(false);
@@ -73,20 +74,44 @@ export default function ContactPage() {
         setTimeout(() => setCopied(false), 2000);
     };
 
-    const handleSubmit = async (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        if (isSubmitting) return;
+
         setIsSubmitting(true);
-        const formData = new FormData(e.target as HTMLFormElement);
-        formData.append("access_key", "a6cdcb2a-3086-4fe2-8447-b7c62d347262");
-        formData.append("subject", `New project inquiry · ${projectType}`);
+        setErrorMessage(null);
+
+        const form = e.currentTarget;
+        const formData = new FormData(form);
+
         try {
-            const response = await fetch("https://api.web3forms.com/submit", { method: "POST", body: formData });
-            const data = await response.json();
-            if (data.success) setIsSubmitted(true);
-            else { console.error("Submission failed:", data); alert("Something went wrong. Please try again."); }
-        } catch (error) {
-            console.error("Error submitting form:", error);
-            alert("Network error. Please check your connection.");
+            const response = await fetch("/api/contact/", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name: String(formData.get("name") || ""),
+                    email: String(formData.get("email") || ""),
+                    company: String(formData.get("company") || ""),
+                    whatsapp: String(formData.get("whatsapp") || ""),
+                    projectType: String(formData.get("project_type") || ""),
+                    timeline: String(formData.get("timeline") || ""),
+                    message: String(formData.get("message") || ""),
+                    website: String(formData.get("website") || ""),
+                }),
+            });
+
+            const data = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+
+            if (response.ok && data?.ok) {
+                form.reset();
+                setProjectType("Web App");
+                setTimeline("");
+                setIsSubmitted(true);
+            } else {
+                setErrorMessage(data?.error || "Something went wrong. Please try again.");
+            }
+        } catch {
+            setErrorMessage("Network error. Please check your connection and try again.");
         } finally {
             setIsSubmitting(false);
         }
@@ -207,7 +232,7 @@ export default function ContactPage() {
                                         </div>
                                         <h3 className="mb-2 font-display text-3xl font-bold text-white">Message sent!</h3>
                                         <p className="text-neutral-400">Thanks for reaching out — I&apos;ll reply within 24 hours.</p>
-                                        <Button variant="outline" className="mt-8 rounded-full" onClick={() => setIsSubmitted(false)}>
+                                        <Button variant="outline" className="mt-8 rounded-full" onClick={() => { setErrorMessage(null); setIsSubmitted(false); }}>
                                             Send another
                                         </Button>
                                     </motion.div>
@@ -249,11 +274,22 @@ export default function ContactPage() {
                                         <ChipGroup label="What do you need?" name="project_type" options={projectTypes} value={projectType} onChange={setProjectType} />
                                         <ChipGroup label="Timeline" name="timeline" options={timelines} value={timeline} onChange={setTimeline} />
 
+                                        <div className="hidden" aria-hidden="true">
+                                            <label htmlFor="website">Website</label>
+                                            <input id="website" type="text" name="website" tabIndex={-1} autoComplete="off" />
+                                        </div>
+
                                         <div className="space-y-2">
                                             <label htmlFor="message" className="text-sm font-medium text-neutral-400">Project details</label>
                                             <textarea id="message" name="message" required rows={5} placeholder="Tell me about your project — goals, scope, and anything else I should know..."
                                                 className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-white outline-none transition-all placeholder:text-neutral-600 focus:border-purple-500/50 focus:bg-white/[0.06] focus:ring-2 focus:ring-purple-500/20 mt-4" />
                                         </div>
+
+                                        {errorMessage && (
+                                            <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+                                                {errorMessage}
+                                            </p>
+                                        )}
 
                                         <Magnetic>
                                             <Button type="submit" disabled={isSubmitting}
